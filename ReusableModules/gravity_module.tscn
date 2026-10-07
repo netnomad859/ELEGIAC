@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://bqjy6uddmirqg" path="res://ReusableModules/gravity_module.gd" id="1_x8l08"]
 
-[node name="GravityModule" type="Node3D" unique_id=1098371730]
+[node name="GravityModule" type="Node" unique_id=1353903663]
 script = ExtResource("1_x8l08")

@@ -1,4 +1,4 @@
-extends Node3D
+extends Node
 class_name GravityModule
 
 @export var Entity : CharacterBody3D
