@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cgd248ccldbju"]
 
-[ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Scenes/player.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Interactables/player.tscn" id="1_80nbo"]
 [ext_resource type="Material" uid="uid://mkeoepa7nceh" path="res://Assets/Materials/placeholder_1.tres" id="2_qxrlw"]
-[ext_resource type="PackedScene" uid="uid://cx7metubykkgn" path="res://Scenes/box.tscn" id="3_wrm1d"]
-[ext_resource type="PackedScene" uid="uid://dl4ed7wrv38mt" path="res://Scenes/button.tscn" id="4_3dryh"]
-[ext_resource type="PackedScene" uid="uid://cq57hx2b3n2xc" path="res://Scenes/door.tscn" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://cx7metubykkgn" path="res://Interactables/box.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://dl4ed7wrv38mt" path="res://Interactables/button.tscn" id="4_3dryh"]
+[ext_resource type="PackedScene" uid="uid://cq57hx2b3n2xc" path="res://LevelEnvironment/door.tscn" id="5_wowpa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ebmjs"]
 size = Vector3(20, 1, 20)

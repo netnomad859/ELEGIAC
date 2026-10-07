@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dl4ed7wrv38mt"]
 
-[ext_resource type="Script" uid="uid://pnbvc6on6uu3" path="res://Scripts/buttonTrigger.gd" id="1_1cmwl"]
+[ext_resource type="Script" uid="uid://pnbvc6on6uu3" path="res://Interactables/buttonTrigger.gd" id="1_1cmwl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jhp7h"]
 size = Vector3(1, 0.5, 1)

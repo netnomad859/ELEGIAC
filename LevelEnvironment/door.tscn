@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cq57hx2b3n2xc"]
 
-[ext_resource type="Script" uid="uid://d3ew34lxbvdyu" path="res://Scripts/doorObject.gd" id="1_w6aom"]
+[ext_resource type="Script" uid="uid://d3ew34lxbvdyu" path="res://LevelEnvironment/doorObject.gd" id="1_w6aom"]
 
 [node name="Door" type="Node3D" unique_id=528778173]
 script = ExtResource("1_w6aom")
