@@ -4,6 +4,7 @@
 [ext_resource type="Material" uid="uid://mkeoepa7nceh" path="res://Assets/Materials/placeholder_1.tres" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://cx7metubykkgn" path="res://Interactables/box.tscn" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dl4ed7wrv38mt" path="res://Interactables/button.tscn" id="4_3dryh"]
+[ext_resource type="PackedScene" uid="uid://bu5q7vcgn1c8j" path="res://Interactables/objective_box.tscn" id="4_rimw0"]
 [ext_resource type="PackedScene" uid="uid://cq57hx2b3n2xc" path="res://LevelEnvironment/door.tscn" id="5_wowpa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ebmjs"]
@@ -35,6 +36,9 @@ surface_material_override/0 = ExtResource("2_qxrlw")
 transform = Transform3D(0.70710677, -0.18301271, 0.6830127, 0, 0.9659258, 0.25881904, -0.70710677, -0.18301271, 0.6830127, 8, 4, 8)
 
 [node name="Box" parent="." unique_id=347766313 instance=ExtResource("3_wrm1d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.092587, 3, 4)
+
+[node name="ObjectiveBox" parent="." unique_id=268187489 instance=ExtResource("4_rimw0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3, 4)
 
 [node name="Button" parent="." unique_id=398708561 instance=ExtResource("4_3dryh")]
