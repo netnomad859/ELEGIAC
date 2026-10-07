@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cq57hx2b3n2xc"]
+
+[ext_resource type="Script" uid="uid://d3ew34lxbvdyu" path="res://Scripts/doorObject.gd" id="1_w6aom"]
+
+[node name="Door" type="Node3D" unique_id=528778173]
+script = ExtResource("1_w6aom")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=57092299]
+size = Vector3(4, 4, 0.25)

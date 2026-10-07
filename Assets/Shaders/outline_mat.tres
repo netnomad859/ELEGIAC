@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dapo17kdj05ht"]
+
+[ext_resource type="Shader" uid="uid://dtb6o43rr4j2p" path="res://Assets/Shaders/toggle_outline.gdshader" id="1_57kx0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_57kx0")
+shader_parameter/active = false
+shader_parameter/size = 0.2
+shader_parameter/color = Color(1, 1, 1, 1)

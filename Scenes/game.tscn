@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cgd248ccldbju"]
+
+[ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Scenes/player.tscn" id="1_80nbo"]
+[ext_resource type="Material" uid="uid://mkeoepa7nceh" path="res://Assets/Materials/placeholder_1.tres" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://cx7metubykkgn" path="res://Scenes/box.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://dl4ed7wrv38mt" path="res://Scenes/button.tscn" id="4_3dryh"]
+[ext_resource type="PackedScene" uid="uid://cq57hx2b3n2xc" path="res://Scenes/door.tscn" id="5_wowpa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ebmjs"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ebmjs"]
+size = Vector3(20, 1, 20)
+
+[node name="Game" type="Node3D" unique_id=320184923]
+
+[node name="Player" parent="." unique_id=11459470 node_paths=PackedStringArray("debug_camera") instance=ExtResource("1_80nbo")]
+transform = Transform3D(0.25881898, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881898, -1.4142135, 1, 1.4142135)
+debug_camera = NodePath("../DebugCamera")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=227733262]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 5, 0)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=600692976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Collider" type="CollisionShape3D" parent="Ground" unique_id=1205170247]
+shape = SubResource("BoxShape3D_ebmjs")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=290857589]
+mesh = SubResource("BoxMesh_ebmjs")
+surface_material_override/0 = ExtResource("2_qxrlw")
+
+[node name="DebugCamera" type="Camera3D" parent="." unique_id=526056110]
+transform = Transform3D(0.70710677, -0.18301271, 0.6830127, 0, 0.9659258, 0.25881904, -0.70710677, -0.18301271, 0.6830127, 8, 4, 8)
+
+[node name="Box" parent="." unique_id=347766313 instance=ExtResource("3_wrm1d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3, 4)
+
+[node name="Button" parent="." unique_id=398708561 instance=ExtResource("4_3dryh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 4)
+
+[node name="Door" parent="." unique_id=528778173 node_paths=PackedStringArray("activator") instance=ExtResource("5_wowpa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+activator = NodePath("../Button")
+
+[editable path="Player"]

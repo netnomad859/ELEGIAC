@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cx7metubykkgn"]
+
+[ext_resource type="Material" uid="uid://dapo17kdj05ht" path="res://Assets/Shaders/outline_mat.tres" id="1_ego7h"]
+[ext_resource type="Material" uid="uid://cqcolcpk8f2bk" path="res://Assets/Materials/placeholder_box.tres" id="1_xkb4e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p6ket"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xkb4e"]
+
+[node name="Box" type="RigidBody3D" unique_id=347766313]
+collision_layer = 3
+collision_mask = 3
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1811338336]
+shape = SubResource("BoxShape3D_p6ket")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=929654672]
+material_overlay = ExtResource("1_ego7h")
+mesh = SubResource("BoxMesh_xkb4e")
+surface_material_override/0 = ExtResource("1_xkb4e")
