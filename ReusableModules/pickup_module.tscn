@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://cn1m7k2amvndc"]
 
-[node name="PickupModule" type="Node3D" unique_id=1024806712]
+[ext_resource type="Script" uid="uid://ckx7cdvvso0vs" path="res://ReusableModules/pickup_module.gd" id="1_kr2nu"]
+
+[node name="PickupModule" type="Node" unique_id=1698357169]
+script = ExtResource("1_kr2nu")

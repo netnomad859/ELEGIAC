@@ -4,6 +4,7 @@
 [ext_resource type="Material" uid="uid://dapo17kdj05ht" path="res://Assets/Shaders/outline_mat.tres" id="1_q36sf"]
 [ext_resource type="Material" uid="uid://cqcolcpk8f2bk" path="res://Assets/Materials/placeholder_box.tres" id="2_mdnbd"]
 [ext_resource type="PackedScene" uid="uid://dnbptltnim30s" path="res://ReusableModules/gravity_module.tscn" id="3_5sqrx"]
+[ext_resource type="PackedScene" uid="uid://cn1m7k2amvndc" path="res://ReusableModules/pickup_module.tscn" id="5_5sqrx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p6ket"]
 
@@ -24,3 +25,7 @@ surface_material_override/0 = ExtResource("2_mdnbd")
 
 [node name="GravityModule" parent="." unique_id=1098371730 node_paths=PackedStringArray("Entity") instance=ExtResource("3_5sqrx")]
 Entity = NodePath("..")
+
+[node name="PickupModule" parent="." unique_id=1698357169 node_paths=PackedStringArray("holdable_object", "grav_mod") instance=ExtResource("5_5sqrx")]
+holdable_object = NodePath("..")
+grav_mod = NodePath("../GravityModule")
