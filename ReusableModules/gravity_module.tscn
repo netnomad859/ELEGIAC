@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dnbptltnim30s"]
+
+[ext_resource type="Script" uid="uid://bqjy6uddmirqg" path="res://ReusableModules/gravity_module.gd" id="1_x8l08"]
+
+[node name="GravityModule" type="Node3D" unique_id=1098371730]
+script = ExtResource("1_x8l08")

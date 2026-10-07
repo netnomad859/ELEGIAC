@@ -18,7 +18,8 @@ config/icon="res://icon.svg"
 [file_customization]
 
 folder_colors={
-"res://Assets/": "orange",
+"res://Assets/": "red",
+"res://Globals/": "orange",
 "res://Interactables/": "yellow",
 "res://LevelEnvironment/": "green",
 "res://ReusableModules/": "blue"

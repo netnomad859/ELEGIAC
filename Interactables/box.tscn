@@ -2,12 +2,13 @@
 
 [ext_resource type="Material" uid="uid://dapo17kdj05ht" path="res://Assets/Shaders/outline_mat.tres" id="1_ego7h"]
 [ext_resource type="Material" uid="uid://cqcolcpk8f2bk" path="res://Assets/Materials/placeholder_box.tres" id="1_xkb4e"]
+[ext_resource type="PackedScene" uid="uid://dnbptltnim30s" path="res://ReusableModules/gravity_module.tscn" id="3_6x0xl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p6ket"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_xkb4e"]
 
-[node name="Box" type="RigidBody3D" unique_id=347766313]
+[node name="BoxTest" type="CharacterBody3D" unique_id=268187489]
 collision_layer = 3
 collision_mask = 3
 
@@ -18,3 +19,6 @@ shape = SubResource("BoxShape3D_p6ket")
 material_overlay = ExtResource("1_ego7h")
 mesh = SubResource("BoxMesh_xkb4e")
 surface_material_override/0 = ExtResource("1_xkb4e")
+
+[node name="GravityModule" parent="." unique_id=1098371730 node_paths=PackedStringArray("Entity") instance=ExtResource("3_6x0xl")]
+Entity = NodePath("..")

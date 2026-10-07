@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://mlr8bik0wldh" path="res://Interactables/player.gd" id="1_v0iea"]
 [ext_resource type="Material" uid="uid://c8p3hsnv6fa6m" path="res://Assets/Materials/placeholder_2.tres" id="2_cvnsp"]
+[ext_resource type="PackedScene" uid="uid://dnbptltnim30s" path="res://ReusableModules/gravity_module.tscn" id="3_vnqr4"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f60y1"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mc5q"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_v0iea"]
 
@@ -14,7 +15,7 @@ camera = NodePath("Head/MainCamera")
 grasp_detector = NodePath("Head/MainCamera/GraspDetector")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=662924689]
-shape = SubResource("CapsuleShape3D_f60y1")
+shape = SubResource("BoxShape3D_7mc5q")
 
 [node name="Head" type="Node3D" parent="." unique_id=196516323]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -31,3 +32,6 @@ collision_mask = 2
 visible = false
 mesh = SubResource("CapsuleMesh_v0iea")
 surface_material_override/0 = ExtResource("2_cvnsp")
+
+[node name="GravityModule" parent="." unique_id=1098371730 node_paths=PackedStringArray("Entity") instance=ExtResource("3_vnqr4")]
+Entity = NodePath("..")
