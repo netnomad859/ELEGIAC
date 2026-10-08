@@ -18,7 +18,7 @@ func _physics_process(delta: float) -> void:
 	player_hold = PlayerGlobals.player_hold_position
 	if held:
 		const MARGIN = 0.05
-		speed = player_hold.distance_to(holdable_object.position) * accel_speed
+		speed = (player_hold.distance_to(holdable_object.position) * accel_speed) + 50
 		print(player_hold.distance_to(holdable_object.position))
 		if (player_hold.distance_to(holdable_object.position) > MARGIN):
 			holdable_object.velocity = (player_hold - holdable_object.position).normalized() * speed * delta
