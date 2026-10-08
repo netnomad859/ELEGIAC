@@ -24,7 +24,8 @@ func _physics_process(delta: float) -> void:
 			holdable_object.velocity = (player_hold - holdable_object.position).normalized() * speed * delta
 		else:
 			holdable_object.velocity = Vector3.ZERO
-		holdable_object.move_and_slide()
+		if not holdable_object.has_method("_physics_process"):
+			holdable_object.move_and_slide()
 
 
 func _input(event: InputEvent) -> void:

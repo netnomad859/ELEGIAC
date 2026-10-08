@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bu5q7vcgn1c8j"]
 
-[ext_resource type="Script" uid="uid://33bxc2818w17" path="res://Interactables/objective_box.gd" id="1_mdnbd"]
 [ext_resource type="Material" uid="uid://dapo17kdj05ht" path="res://Assets/Shaders/outline_mat.tres" id="1_q36sf"]
 [ext_resource type="Material" uid="uid://cqcolcpk8f2bk" path="res://Assets/Materials/placeholder_box.tres" id="2_mdnbd"]
 [ext_resource type="PackedScene" uid="uid://dnbptltnim30s" path="res://ReusableModules/gravity_module.tscn" id="3_5sqrx"]
@@ -13,7 +12,6 @@
 [node name="ObjectiveBox" type="CharacterBody3D" unique_id=268187489]
 collision_layer = 3
 collision_mask = 3
-script = ExtResource("1_mdnbd")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=1811338336]
 shape = SubResource("BoxShape3D_p6ket")

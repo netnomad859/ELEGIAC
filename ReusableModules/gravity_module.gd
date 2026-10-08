@@ -14,4 +14,5 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not Entity.is_on_floor() and GravOn:
 		Entity.velocity += GlobalGravity.gravity * delta
-		Entity.move_and_slide()
+		if not Entity.has_method("_physics_process"):
+			Entity.move_and_slide()
