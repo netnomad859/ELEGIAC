@@ -4,20 +4,24 @@ class_name PickupModule
 @export var holdable_object : CharacterBody3D
 @export var grav_mod : GravityModule
 
-var speed = 10000.0
+var speed : float
+var accel_speed : float = 500
+
 var held := false
 var mouse_over := false
 
 var player_hold : Vector3
 
 
+
 func _physics_process(delta: float) -> void:
-	player_hold = Vector3(1,10,1)
+	player_hold = PlayerGlobals.player_hold_position
 	if held:
-		const MARGIN = 5
+		const MARGIN = 0.05
+		speed = player_hold.distance_to(holdable_object.position) * accel_speed
+		print(player_hold.distance_to(holdable_object.position))
 		if (player_hold.distance_to(holdable_object.position) > MARGIN):
 			holdable_object.velocity = (player_hold - holdable_object.position).normalized() * speed * delta
-			print(holdable_object.velocity)
 		else:
 			holdable_object.velocity = Vector3.ZERO
 		holdable_object.move_and_slide()

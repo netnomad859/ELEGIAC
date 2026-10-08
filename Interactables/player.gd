@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name PlayerCharacter
 
+@onready var hold_position: Marker3D = %HoldPosition
+
 @export var speed = 5.0
 @export var jump_velocity = 4.5
 @export var mouse_sensitivity = 0.0025
@@ -68,7 +70,8 @@ func _process(_delta: float):
 	#endregion
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
+	PlayerGlobals.player_hold_position = hold_position.global_position
 	# Free fallin'
 	#if not is_on_floor():
 		#velocity += get_gravity() * delta
@@ -119,11 +122,11 @@ func update_selected_obj(new_obj):
 ## Grasps the currently selected object, if able.
 func grasp_obj():
 	is_holding = true
-	print("Grasped!")
+	#print("Grasped!")
 
 
 ## Releases the currently held object.
 func release_obj():
 	is_holding = false
-	print("Released!")
+	#print("Released!")
 #endregion
