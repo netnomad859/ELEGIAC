@@ -19,7 +19,7 @@ func _physics_process(delta: float) -> void:
 	if held:
 		const MARGIN = 0.05
 		speed = (player_hold.distance_to(holdable_object.position) * accel_speed) + 50
-		print(player_hold.distance_to(holdable_object.position))
+		#print(player_hold.distance_to(holdable_object.position))
 		if (player_hold.distance_to(holdable_object.position) > MARGIN):
 			holdable_object.velocity = (player_hold - holdable_object.position).normalized() * speed * delta
 		else:
@@ -35,8 +35,10 @@ func _input(event: InputEvent) -> void:
 			held = false
 			if grav_mod:
 				grav_mod.GravOn = true
+			holdable_object.set_collision_layer_value(2, true)
 		elif not held:
 			print("Grab")
 			held = true
 			if grav_mod:
 				grav_mod.GravOn = false
+			holdable_object.set_collision_layer_value(2, false)

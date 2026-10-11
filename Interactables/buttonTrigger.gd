@@ -1,4 +1,4 @@
-extends Node3D
+extends StaticBody3D
 class_name ButtonTrigger
 
 signal triggerPing
@@ -27,9 +27,7 @@ func _on_register_area_body_exited(body: Node3D) -> void:
 
 
 func press():
-	print("Pressed")
 	triggerPing.emit()
 
 func release():
-	print("Released")
 	triggerPing.emit()

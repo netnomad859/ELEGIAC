@@ -107,6 +107,10 @@ func _input(event: InputEvent) -> void:
 		head.rotation.x = clamp(head.rotation.x, -1.2, 1.2)
 
 
+func _on_gravity_reorient(new_axis:Vector3):
+	print("New gravity: ", new_axis)
+
+
 #region INTERACTION FUNCTIONS
 ## Updates the object currently being highlighted.
 func update_selected_obj(new_obj):

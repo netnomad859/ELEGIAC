@@ -2,18 +2,24 @@
 
 [ext_resource type="Script" uid="uid://pnbvc6on6uu3" path="res://Interactables/buttonTrigger.gd" id="1_1cmwl"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_jhp7h"]
-size = Vector3(1, 0.5, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_lm38q"]
 size = Vector3(1.5, 0.25, 1.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jhp7h"]
 size = Vector3(1.5, 0.25, 1.5)
 
-[node name="Button" type="Node3D" unique_id=2037134680 node_paths=PackedStringArray("register_hitbox")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_jhp7h"]
+size = Vector3(1, 0.5, 1)
+
+[node name="Button" type="StaticBody3D" unique_id=717011081 node_paths=PackedStringArray("register_hitbox")]
 script = ExtResource("1_1cmwl")
 register_hitbox = NodePath("RegisterArea")
+
+[node name="ModelCollider" type="CollisionShape3D" parent="." unique_id=1131890026]
+shape = SubResource("BoxShape3D_lm38q")
+
+[node name="Mesh" type="MeshInstance3D" parent="ModelCollider" unique_id=2070646918]
+mesh = SubResource("BoxMesh_jhp7h")
 
 [node name="RegisterArea" type="Area3D" parent="." unique_id=979490226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
@@ -22,11 +28,3 @@ collision_mask = 2
 
 [node name="RegisterCollider" type="CollisionShape3D" parent="RegisterArea" unique_id=1357030203]
 shape = SubResource("BoxShape3D_jhp7h")
-
-[node name="Model" type="StaticBody3D" parent="." unique_id=2108478552]
-
-[node name="ModelCollider" type="CollisionShape3D" parent="Model" unique_id=1131890026]
-shape = SubResource("BoxShape3D_lm38q")
-
-[node name="Mesh" type="MeshInstance3D" parent="Model" unique_id=2070646918]
-mesh = SubResource("BoxMesh_jhp7h")

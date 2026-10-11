@@ -1,5 +1,5 @@
-extends Node
-class_name TriggerReceiverModule
+extends StaticBody3D
+class_name SwitchTrigger
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

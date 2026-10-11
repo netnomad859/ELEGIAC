@@ -81,6 +81,7 @@ grasp={
 
 3d_physics/layer_1="Solids"
 3d_physics/layer_2="Interactables"
+3d_physics/layer_5="Layer 5"
 
 [physics]
 

@@ -1,9 +1,23 @@
-[gd_scene format=3 uid="uid://cq57hx2b3n2xc"]
+[gd_scene format=3 uid="uid://qbk7ewj2pedh"]
 
-[ext_resource type="Script" uid="uid://d3ew34lxbvdyu" path="res://LevelEnvironment/doorObject.gd" id="1_w6aom"]
+[ext_resource type="Script" uid="uid://bvepeoar28wr0" path="res://ReusableModules/trigger_receiver_module.gd" id="1_3oni5"]
+[ext_resource type="Script" uid="uid://87p302jhql1a" path="res://LevelEnvironment/door.gd" id="1_hde6d"]
 
-[node name="Door" type="Node3D" unique_id=528778173]
-script = ExtResource("1_w6aom")
+[sub_resource type="BoxShape3D" id="BoxShape3D_jhp7h"]
+size = Vector3(0.25, 4, 4)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=57092299]
-size = Vector3(4, 4, 0.25)
+[sub_resource type="BoxMesh" id="BoxMesh_jhp7h"]
+size = Vector3(0.25, 4, 4)
+
+[node name="Door" type="StaticBody3D" unique_id=1178162994]
+script = ExtResource("1_hde6d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1182132674]
+shape = SubResource("BoxShape3D_jhp7h")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1453117706]
+mesh = SubResource("BoxMesh_jhp7h")
+
+[node name="TriggerReceiverModule" type="Node" parent="." unique_id=1546394498]
+script = ExtResource("1_3oni5")
+metadata/_custom_type_script = "uid://bvepeoar28wr0"
