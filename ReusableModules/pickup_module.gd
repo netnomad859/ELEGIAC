@@ -28,20 +28,27 @@ func _physics_process(delta: float) -> void:
 			holdable_object.move_and_slide()
 
 
-func begin_hold():
+func toggle_grab():
+	if held:
+		release()
+	else:
+		grab()
+
+
+func grab():
 	print("Grab")
 	held = true
+	PlayerGlobals.is_player_holding = true
 	if grav_mod:
 		grav_mod.GravOn = false
-	holdable_object.set_collision_layer_value(2, false)
 
 
-func end_hold():
+func release():
 	print("Let Go")
 	held = false
+	PlayerGlobals.is_player_holding = false
 	if grav_mod:
 		grav_mod.GravOn = true
-	holdable_object.set_collision_layer_value(2, true)
 
 
 

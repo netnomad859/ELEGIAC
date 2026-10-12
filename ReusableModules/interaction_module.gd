@@ -2,6 +2,8 @@ extends Node
 class_name InteractionModule
 
 @export var highlight_overlay: ShaderMaterial = preload("res://Assets/Shaders/outline_mat.tres")
+@export var pickup_module: PickupModule
+var parent: Object
 
 # This module designates the attached object as interactable, handles
 # visual UI elements that show what the player is currently interacting
@@ -9,12 +11,20 @@ class_name InteractionModule
 # function.
 
 func _ready():
+	parent = get_parent()
 	if not get_parent().has_node("Mesh"):
 		push_warning("Parent has no mesh")
 	elif not get_parent().get_node("Mesh").is_class("MeshInstance3D"):
 		push_warning("Mesh is not a MeshInstance3D")
 	else:
 		get_parent().get_node("Mesh").material_overlay = highlight_overlay
+
+
+func _input(event: InputEvent) -> void:
+	if PlayerGlobals.selected_obj == parent:
+		if pickup_module:
+			if event.is_action_pressed("grasp"):
+				pickup_module.toggle_grab()
 
 
 

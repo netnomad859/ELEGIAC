@@ -40,7 +40,7 @@ func _process(_delta: float):
 				use_debug_cam = not use_debug_cam
 	
 	var detected_obj = grasp_detector.get_collider()
-	if detected_obj != PlayerGlobals.selected_obj:
+	if detected_obj != PlayerGlobals.selected_obj and not PlayerGlobals.is_player_holding:
 		update_selected_obj(grasp_detector.get_collider())
 
 
@@ -90,3 +90,4 @@ func update_selected_obj(new_obj):
 	if not new_obj == null and new_obj.has_node("InteractionModule"):
 		new_obj.get_node("InteractionModule").select()
 	PlayerGlobals.selected_obj = new_obj
+	print(PlayerGlobals.selected_obj)

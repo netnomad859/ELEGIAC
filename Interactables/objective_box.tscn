@@ -27,6 +27,7 @@ Entity = NodePath("..")
 holdable_object = NodePath("..")
 grav_mod = NodePath("../GravityModule")
 
-[node name="InteractionModule" type="Node" parent="." unique_id=2022900762]
+[node name="InteractionModule" type="Node" parent="." unique_id=2022900762 node_paths=PackedStringArray("pickup_module")]
 script = ExtResource("5_upier")
+pickup_module = NodePath("../PickupModule")
 metadata/_custom_type_script = "uid://wwttph075iqu"
