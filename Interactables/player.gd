@@ -53,7 +53,7 @@ func _physics_process(_delta: float) -> void:
 		velocity.y = jump_velocity
 	
 	# Walking simulator
-	var input_dir := Input.get_vector("strafe_right", "strafe_left", "backpedal", "forward")
+	var input_dir := Input.get_vector("strafe_left", "strafe_right", "forward", "backpedal")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * speed
@@ -73,13 +73,15 @@ func _input(event: InputEvent) -> void:
 			# only. If we run into bugs with player direction and physics,
 			# this change is probably why. (I didn't do this for the camera's
 			# pitch, since it's moving independently of the physics object)
-		rotate(Vector3.UP, -event.relative.x * mouse_sensitivity)
+		rotate(Vector3.DOWN, event.relative.x * mouse_sensitivity)
 		# Rotate the camera along the player's pitch.
-		head.rotate(Vector3.RIGHT, event.relative.y * (mouse_sensitivity * 0.85))
+		head.rotate(Vector3.RIGHT, -event.relative.y * (mouse_sensitivity * 0.85))
 		head.rotation.x = clamp(head.rotation.x, -1.2, 1.2)
 
 
 func _on_gravity_reorient(new_axis:Vector3):
+	up_direction = GlobalGravity.gravity_dir * -1
+	
 	print("New gravity: ", new_axis)
 
 
