@@ -21,10 +21,11 @@ func _ready():
 
 
 func _input(event: InputEvent) -> void:
-	if PlayerGlobals.selected_obj == parent:
+	if PlayerGlobals.selected_obj == parent and event.is_action_pressed("grasp"):
+		if parent.has_method("_on_interact"):
+			parent._on_interact()
 		if pickup_module:
-			if event.is_action_pressed("grasp"):
-				pickup_module.toggle_grab()
+			pickup_module.toggle_grab()
 
 
 

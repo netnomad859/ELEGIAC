@@ -13,6 +13,8 @@ size = Vector3(0.1, 0.25, 0.25)
 [node name="Switch" type="StaticBody3D" unique_id=794362914]
 collision_layer = 3
 script = ExtResource("1_xatki")
+new_direction = Vector3(0, 1, 0)
+new_strength = 10.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1197935794]
 shape = SubResource("BoxShape3D_jhp7h")

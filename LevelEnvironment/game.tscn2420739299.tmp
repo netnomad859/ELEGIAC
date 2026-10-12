@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://cgd248ccldbju"]
+
+[ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Interactables/player.tscn" id="1_80nbo"]
+[ext_resource type="Environment" uid="uid://q35impqipxhr" path="res://Assets/Skybox/new_environment.tres" id="1_rimw0"]
+[ext_resource type="Material" uid="uid://mkeoepa7nceh" path="res://Assets/Materials/placeholder_1.tres" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://dl4ed7wrv38mt" path="res://Interactables/button.tscn" id="4_3dryh"]
+[ext_resource type="PackedScene" uid="uid://bu5q7vcgn1c8j" path="res://Interactables/objective_box.tscn" id="4_rimw0"]
+[ext_resource type="PackedScene" uid="uid://qbk7ewj2pedh" path="res://LevelEnvironment/door.tscn" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://w45fgw3f1n0q" path="res://Interactables/switch.tscn" id="7_oyial"]
+
+[sub_resource type="Compositor" id="Compositor_hnx62"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ebmjs"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ebmjs"]
+size = Vector3(20, 1, 20)
+
+[node name="Game" type="Node3D" unique_id=320184923]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1540874531]
+environment = ExtResource("1_rimw0")
+compositor = SubResource("Compositor_hnx62")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=227733262]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 5, 0)
+
+[node name="Player" parent="." unique_id=11459470 node_paths=PackedStringArray("debug_camera") instance=ExtResource("1_80nbo")]
+transform = Transform3D(0.25881898, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881898, -1.4142135, 1, 1.4142135)
+debug_camera = NodePath("../DebugCamera")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=600692976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Collider" type="CollisionShape3D" parent="Ground" unique_id=1205170247]
+shape = SubResource("BoxShape3D_ebmjs")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=290857589]
+mesh = SubResource("BoxMesh_ebmjs")
+surface_material_override/0 = ExtResource("2_qxrlw")
+
+[node name="Roof" type="StaticBody3D" parent="." unique_id=985218280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, 0)
+
+[node name="Collider" type="CollisionShape3D" parent="Roof" unique_id=414783576]
+shape = SubResource("BoxShape3D_ebmjs")
+
+[node name="Mesh" type="MeshInstance3D" parent="Roof" unique_id=860937481]
+mesh = SubResource("BoxMesh_ebmjs")
+surface_material_override/0 = ExtResource("2_qxrlw")
+
+[node name="DebugCamera" type="Camera3D" parent="." unique_id=526056110]
+transform = Transform3D(0.70710677, -0.18301271, 0.6830127, 0, 0.9659258, 0.25881904, -0.70710677, -0.18301271, 0.6830127, 8, 4, 8)
+
+[node name="ObjectiveBox" parent="." unique_id=268187489 instance=ExtResource("4_rimw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, -6)
+
+[node name="Button" parent="." unique_id=398708561 instance=ExtResource("4_3dryh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 4)
+
+[node name="Door" parent="." unique_id=1178162994 instance=ExtResource("5_wowpa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, 0)
+
+[node name="TriggerReceiverModule" parent="Door" index="2" unique_id=1546394498 node_paths=PackedStringArray("trigger_source")]
+trigger_source = NodePath("../../Button")
+
+[node name="Switch" parent="." unique_id=794362914 instance=ExtResource("7_oyial")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1, -6)
+new_direction = Vector3(1, 0, 0)
+
+[editable path="Player"]
+[editable path="Door"]
