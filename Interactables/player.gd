@@ -14,7 +14,6 @@ class_name PlayerCharacter
 var use_debug_cam: bool = false
 
 #region INTERACTION VARIABLES
-var selected_obj: Node3D
 var is_holding: bool = false
 #endregion
 
@@ -40,46 +39,19 @@ func _process(_delta: float):
 				debug_camera.current = false
 				use_debug_cam = not use_debug_cam
 	
-	#region INTERACTION CHECKS
-	
-	# If you're looking at something on the interaction layer 
-	# and you're not already holding anything, highlight it.
-	# (If you ARE holding something, we stop checking for new
-	# targets until you release your current object. Think how
-	# in TF2 the Medic's beam sticks to the target once selected,
-	# even if the medic isn't actively keeping their crosshair
-	# on that player.)
-	
 	var detected_obj = grasp_detector.get_collider()
-	if not is_holding and detected_obj != selected_obj:
+	if detected_obj != PlayerGlobals.selected_obj:
 		update_selected_obj(grasp_detector.get_collider())
-	
-	# If you have something highlighted, aren't holding anything
-	# and press the grasp button, pick it up!
-	
-	if Input.is_action_just_pressed("grasp") and not is_holding:
-		if selected_obj != null:
-			grasp_obj()
-	
-	# If you're holding something and you release the grasp
-	# button, release your grip.
-	
-	if Input.is_action_just_released("grasp") and is_holding:
-		release_obj()
-	
-	#endregion
+
 
 
 func _physics_process(_delta: float) -> void:
 	PlayerGlobals.player_hold_position = hold_position.global_position
-	# Free fallin'
-	#if not is_on_floor():
-		#velocity += get_gravity() * delta
 	
 	# DMCA'd for Mario copyright infringement
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
-
+	
 	# Walking simulator
 	var input_dir := Input.get_vector("strafe_right", "strafe_left", "backpedal", "forward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -111,26 +83,10 @@ func _on_gravity_reorient(new_axis:Vector3):
 	print("New gravity: ", new_axis)
 
 
-#region INTERACTION FUNCTIONS
-## Updates the object currently being highlighted.
 func update_selected_obj(new_obj):
-	if selected_obj != null and selected_obj.get_node("Mesh").material_overlay != null:
-		selected_obj.get_node("Mesh").material_overlay.set_shader_parameter("active", false)
+	if not PlayerGlobals.selected_obj == null and PlayerGlobals.selected_obj.has_node("InteractionModule"):
+		PlayerGlobals.selected_obj.get_node("InteractionModule").deselect()
 	
-	selected_obj = new_obj
-	
-	if selected_obj != null and selected_obj.get_node("Mesh").material_overlay != null:
-		selected_obj.get_node("Mesh").material_overlay.set_shader_parameter("active", true)
-
-
-## Grasps the currently selected object, if able.
-func grasp_obj():
-	is_holding = true
-	#print("Grasped!")
-
-
-## Releases the currently held object.
-func release_obj():
-	is_holding = false
-	#print("Released!")
-#endregion
+	if not new_obj == null and new_obj.has_node("InteractionModule"):
+		new_obj.get_node("InteractionModule").select()
+	PlayerGlobals.selected_obj = new_obj
