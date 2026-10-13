@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://mml1t6g4aiya"]
 
 [ext_resource type="Script" uid="uid://mlr8bik0wldh" path="res://Interactables/player.gd" id="1_v0iea"]
-[ext_resource type="Material" uid="uid://c8p3hsnv6fa6m" path="res://Assets/Materials/placeholder_2.tres" id="2_cvnsp"]
+[ext_resource type="Material" uid="uid://dtf4o1smdso3l" path="res://Assets/Materials/ghost_mat.tres" id="2_3w5s4"]
 [ext_resource type="PackedScene" uid="uid://dnbptltnim30s" path="res://ReusableModules/gravity_module.tscn" id="3_vnqr4"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7mc5q"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vnqr4"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_hnx62"]
 radius = 0.1
 height = 0.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_vnqr4"]
+[sub_resource type="SphereMesh" id="SphereMesh_jhp7h"]
+material = ExtResource("2_3w5s4")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3w5s4"]
 
 [node name="Player" type="CharacterBody3D" unique_id=11459470 node_paths=PackedStringArray("head", "camera", "grasp_detector")]
 script = ExtResource("1_v0iea")
@@ -19,7 +22,7 @@ camera = NodePath("Head/MainCamera")
 grasp_detector = NodePath("Head/MainCamera/GraspDetector")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=662924689]
-shape = SubResource("BoxShape3D_7mc5q")
+shape = SubResource("CapsuleShape3D_vnqr4")
 
 [node name="Head" type="Node3D" parent="." unique_id=196516323]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -40,9 +43,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 mesh = SubResource("SphereMesh_hnx62")
 
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Head" unique_id=1139199040]
+mesh = SubResource("SphereMesh_jhp7h")
+
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1072326121]
-mesh = SubResource("BoxMesh_vnqr4")
-surface_material_override/0 = ExtResource("2_cvnsp")
+mesh = SubResource("CapsuleMesh_3w5s4")
+surface_material_override/0 = ExtResource("2_3w5s4")
 
 [node name="GravityModule" parent="." unique_id=1098371730 node_paths=PackedStringArray("Entity") instance=ExtResource("3_vnqr4")]
 Entity = NodePath("..")

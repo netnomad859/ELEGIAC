@@ -54,7 +54,7 @@ func _physics_process(_delta: float) -> void:
 	
 	# Walking simulator
 	var input_dir := Input.get_vector("strafe_left", "strafe_right", "forward", "backpedal")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction := (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	# TODO: This movement currently hard sets the player's X and Z
 	# velocity to match the input. THIS DOES NOT WORK WITH ALTERED
 	# GRAVITY. We need to find a way to rotate the movements to match
@@ -78,9 +78,9 @@ func _input(event: InputEvent) -> void:
 			# only. If we run into bugs with player direction and physics,
 			# this change is probably why. (I didn't do this for the camera's
 			# pitch, since it's moving independently of the physics object)
-		rotate(Vector3.DOWN, event.relative.x * mouse_sensitivity)
+		head.rotate(Vector3.DOWN, event.relative.x * mouse_sensitivity)
 		# Rotate the camera along the player's pitch.
-		head.rotate(Vector3.RIGHT, -event.relative.y * (mouse_sensitivity * 0.85))
+		head.rotate_object_local(Vector3.RIGHT, -event.relative.y * (mouse_sensitivity * 0.85))
 		head.rotation.x = clamp(head.rotation.x, -1.2, 1.2)
 
 
