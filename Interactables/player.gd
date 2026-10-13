@@ -8,6 +8,8 @@ class_name PlayerCharacter
 @export var mouse_sensitivity = 0.0025
 
 @export var head: Node3D
+var look_rot: Vector2 = Vector2(0,0)
+var vert_look_clamp := 1.5
 @export var camera: Camera3D
 @export var debug_camera: Camera3D
 @export var grasp_detector: RayCast3D
@@ -54,7 +56,9 @@ func _physics_process(_delta: float) -> void:
 	
 	# Walking simulator
 	var input_dir := Input.get_vector("strafe_left", "strafe_right", "forward", "backpedal")
-	var direction := (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction := Vector3(input_dir.x, 0, input_dir.y)
+	direction = direction.rotated(Vector3.UP, look_rot.x)
+
 	# TODO: This movement currently hard sets the player's X and Z
 	# velocity to match the input. THIS DOES NOT WORK WITH ALTERED
 	# GRAVITY. We need to find a way to rotate the movements to match
@@ -71,22 +75,21 @@ func _physics_process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		# Rotate the player along their yaw.
-			# NOTE: I originally had this only queue up the rotation and then
-			# run it on the next physics frame, because I've heard it's good
-			# practice to run any changes to a physics body on physics frames
-			# only. If we run into bugs with player direction and physics,
-			# this change is probably why. (I didn't do this for the camera's
-			# pitch, since it's moving independently of the physics object)
-		head.rotate(Vector3.DOWN, event.relative.x * mouse_sensitivity)
-		# Rotate the camera along the player's pitch.
-		head.rotate_object_local(Vector3.RIGHT, -event.relative.y * (mouse_sensitivity * 0.85))
-		head.rotation.x = clamp(head.rotation.x, -1.2, 1.2)
+		look_rot -= Vector2(
+			event.relative.x * mouse_sensitivity, 
+			event.relative.y * mouse_sensitivity)
+		look_rot.y = clamp(look_rot.y, -vert_look_clamp, vert_look_clamp)
+		head.transform.basis = Basis()
+		head.rotate_object_local(Vector3.UP, look_rot.x)
+		head.rotate_object_local(Vector3.RIGHT, look_rot.y)
 
 
 func _on_gravity_reorient(old_axis:Vector3):
 	print("Old gravity: ", old_axis)
 	print("New gravity: ", GlobalGravity.gravity_dir)
+	var rotation_delta = (GlobalGravity.gravity_dir - old_axis) * 90
+	print("Gravity delta: ", rotation_delta)
+	
 
 
 func update_selected_obj(new_obj):
