@@ -7,9 +7,15 @@ class_name GravityModule
 
 
 func _ready() -> void:
-	if get_parent().has_method("_on_gravity_reorient"):
-		GlobalGravity.on_gravity_reorient.connect(get_parent()._on_gravity_reorient)
+	GlobalGravity.on_gravity_reorient.connect(on_gravity_reorient)
 
+# Updates the up direction of the entity, unsticks it from the floor,
+# then calls its _on_gravity_reorient function (if any)
+func on_gravity_reorient(new_axis):
+	Entity.up_direction = GlobalGravity.gravity_dir * -1
+	Entity.move_and_slide()
+	if Entity.has_method("_on_gravity_reorient"):
+		Entity._on_gravity_reorient(new_axis)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:

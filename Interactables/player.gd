@@ -55,6 +55,11 @@ func _physics_process(_delta: float) -> void:
 	# Walking simulator
 	var input_dir := Input.get_vector("strafe_left", "strafe_right", "forward", "backpedal")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	# TODO: This movement currently hard sets the player's X and Z
+	# velocity to match the input. THIS DOES NOT WORK WITH ALTERED
+	# GRAVITY. We need to find a way to rotate the movements to match
+	# the player's transform.basis without messing with the gravity
+	# module's gravity pull.
 	if direction:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
@@ -80,8 +85,6 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_gravity_reorient(new_axis:Vector3):
-	up_direction = GlobalGravity.gravity_dir * -1
-	
 	print("New gravity: ", new_axis)
 
 
