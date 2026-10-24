@@ -8,7 +8,7 @@ class_name PlayerCharacter
 @export var mouse_sensitivity = 0.0025
 
 var xform: Transform3D
-var xform_adjust_speed: float = 0.3
+var xform_adjust_speed: float = 0.2
 
 @export var head: Node3D
 var look_rot: Vector2 = Vector2(0,0)
