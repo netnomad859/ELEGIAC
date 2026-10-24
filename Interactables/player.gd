@@ -7,6 +7,9 @@ class_name PlayerCharacter
 @export var jump_velocity = 4.5
 @export var mouse_sensitivity = 0.0025
 
+var xform: Transform3D
+var xform_adjust_speed: float = 0.3
+
 @export var head: Node3D
 var look_rot: Vector2 = Vector2(0,0)
 var vert_look_clamp := 1.5
@@ -25,6 +28,7 @@ func _ready():
 	# movement isn't limited to the sides of the screen.
 	# NOTE: REMEMBER TO USE Fn + F8 TO EXIT THE PLAYSTATE!
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	add_to_group("player_group")
 	pass
 
 
@@ -49,6 +53,9 @@ func _process(_delta: float):
 
 func _physics_process(_delta: float) -> void:
 	PlayerGlobals.player_hold_position = hold_position.global_position
+	align_with_gravity(GlobalGravity.gravity_dir)
+	if global_transform != xform:
+		global_transform = global_transform.interpolate_with(xform, xform_adjust_speed)
 	
 	# DMCA'd for Mario copyright infringement
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -84,12 +91,11 @@ func _input(event: InputEvent) -> void:
 		head.rotate_object_local(Vector3.RIGHT, look_rot.y)
 
 
-func _on_gravity_reorient(old_axis:Vector3):
-	print("Old gravity: ", old_axis)
-	print("New gravity: ", GlobalGravity.gravity_dir)
-	var rotation_delta = (GlobalGravity.gravity_dir - old_axis) * 90
-	print("Gravity delta: ", rotation_delta)
-	
+func align_with_gravity(gravity_dir):
+	xform = global_transform
+	xform.basis.y = -gravity_dir
+	xform.basis.x = -xform.basis.z.cross(-gravity_dir)
+	xform.basis = xform.basis.orthonormalized()
 
 
 func update_selected_obj(new_obj):

@@ -11,11 +11,12 @@ func _ready() -> void:
 
 # Updates the up direction of the entity, unsticks it from the floor,
 # then calls its _on_gravity_reorient function (if any)
-func on_gravity_reorient(old_axis):
+func on_gravity_reorient():
 	Entity.up_direction = GlobalGravity.gravity_dir * -1
+	Entity.velocity = Vector3.ZERO
 	Entity.move_and_slide()
 	if Entity.has_method("_on_gravity_reorient"):
-		Entity._on_gravity_reorient(old_axis)
+		Entity._on_gravity_reorient()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
