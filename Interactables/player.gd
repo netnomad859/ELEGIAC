@@ -65,12 +65,9 @@ func _physics_process(_delta: float) -> void:
 	var input_dir := Input.get_vector("strafe_left", "strafe_right", "forward", "backpedal")
 	var direction := Vector3(input_dir.x, 0, input_dir.y)
 	direction = direction.rotated(Vector3.UP, look_rot.x)
-
-	# TODO: This movement currently hard sets the player's X and Z
-	# velocity to match the input. THIS DOES NOT WORK WITH ALTERED
-	# GRAVITY. We need to find a way to rotate the movements to match
-	# the player's transform.basis without messing with the gravity
-	# module's gravity pull.
+	# TEST: This code rotates the player's motion to match the gravity
+	#direction = direction * transform.basis
+	
 	if direction:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
