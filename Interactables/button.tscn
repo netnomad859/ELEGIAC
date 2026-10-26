@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" uid="uid://pnbvc6on6uu3" path="res://Interactables/buttonTrigger.gd" id="1_1cmwl"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lm38q"]
-size = Vector3(1.5, 0.25, 1.5)
-
 [sub_resource type="BoxMesh" id="BoxMesh_jhp7h"]
 size = Vector3(1.5, 0.25, 1.5)
 
@@ -15,10 +12,7 @@ size = Vector3(1, 0.5, 1)
 script = ExtResource("1_1cmwl")
 register_hitbox = NodePath("RegisterArea")
 
-[node name="ModelCollider" type="CollisionShape3D" parent="." unique_id=1131890026]
-shape = SubResource("BoxShape3D_lm38q")
-
-[node name="Mesh" type="MeshInstance3D" parent="ModelCollider" unique_id=2070646918]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2070646918]
 mesh = SubResource("BoxMesh_jhp7h")
 
 [node name="RegisterArea" type="Area3D" parent="." unique_id=979490226]
