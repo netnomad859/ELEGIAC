@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cfmln5l0sfydc"]
+
+[sub_resource type="Environment" id="Environment_1mcr8"]
+background_mode = 1
+background_color = Color(0.39, 0.26909998, 0.26909998, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
+ambient_light_energy = 0.02
+ssao_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
+fog_light_energy = 0.02
+fog_density = 0.1
+fog_sky_affect = 0.5
+
+[node name="DefaultLevelEnvironment" type="WorldEnvironment" unique_id=1544897547]
+environment = SubResource("Environment_1mcr8")

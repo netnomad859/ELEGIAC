@@ -3,21 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Interactables/player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://bu5q7vcgn1c8j" path="res://Interactables/objective_box.tscn" id="4_rimw0"]
 [ext_resource type="PackedScene" uid="uid://dcyjc008p0qyo" path="res://LevelEnvironment/incinerator.tscn" id="5_48ltf"]
+[ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="6_rimw0"]
 [ext_resource type="PackedScene" uid="uid://w45fgw3f1n0q" path="res://Interactables/switch.tscn" id="7_oyial"]
 [ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Models/hospital_room_tileset13.meshlib" id="8_dl0q8"]
-
-[sub_resource type="Environment" id="Environment_1mcr8"]
-background_mode = 1
-background_color = Color(0.39, 0.26909998, 0.26909998, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
-ambient_light_energy = 0.02
-ssao_enabled = true
-fog_enabled = true
-fog_light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
-fog_light_energy = 0.02
-fog_density = 0.1
-fog_sky_affect = 0.5
 
 [node name="Game" type="Node3D" unique_id=320184923]
 
@@ -61,7 +49,6 @@ data = {
 [node name="Incinerator" parent="." unique_id=1876894657 instance=ExtResource("5_48ltf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7105026, 0.05, 0.58494186)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=443061560]
-environment = SubResource("Environment_1mcr8")
+[node name="DefaultLevelEnvironment" parent="." unique_id=1544897547 instance=ExtResource("6_rimw0")]
 
 [editable path="Player"]
