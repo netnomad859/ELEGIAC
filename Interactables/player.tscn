@@ -37,7 +37,7 @@ target_position = Vector3(0, 0, -2.5)
 collision_mask = 2
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Head/MainCamera" unique_id=305464668]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0688232)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
 spot_range = 30.0
 spot_angle = 60.0
