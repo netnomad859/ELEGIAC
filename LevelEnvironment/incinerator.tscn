@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dcyjc008p0qyo"]
+
+[ext_resource type="Script" uid="uid://b0ywan5tt4lq3" path="res://LevelEnvironment/incinerator.gd" id="1_l84tq"]
+[ext_resource type="PackedScene" uid="uid://bfw1n21vcl714" path="res://Assets/Models/Incerorater.fbx" id="2_4mle2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jhp7h"]
+size = Vector3(1.25, 0.5, 1.25)
+
+[node name="Incinerator" type="Area3D" unique_id=533372067]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_l84tq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2070105466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2886442, 0)
+shape = SubResource("BoxShape3D_jhp7h")
+
+[node name="Incerorater" parent="." unique_id=1191428289 instance=ExtResource("2_4mle2")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -3.75, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
