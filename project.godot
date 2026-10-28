@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ELEGIAC"
-run/main_scene="uid://cgd248ccldbju"
+run/main_scene="uid://3ymtc43mwxfu"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -27,7 +27,8 @@ folder_colors={
 "res://Globals/": "orange",
 "res://Interactables/": "yellow",
 "res://LevelEnvironment/": "green",
-"res://ReusableModules/": "blue"
+"res://LevelScenes/": "blue",
+"res://ReusableModules/": "purple"
 }
 
 [input]
