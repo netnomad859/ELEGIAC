@@ -4,6 +4,6 @@ extends Area3D
 
 func _on_body_entered(_body: Node3D) -> void:
 	print("LEVEL TRANSITION HERE")
+	print(NextLevel)
 	if NextLevel:
 		get_tree().call_deferred("change_scene_to_packed", NextLevel)
-		print(NextLevel)
