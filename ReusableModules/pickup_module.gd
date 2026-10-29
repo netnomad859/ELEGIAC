@@ -36,7 +36,7 @@ func toggle_grab():
 
 
 func grab():
-	print("Grab")
+	#print("Grab")
 	held = true
 	PlayerGlobals.is_player_holding = true
 	if grav_mod:
@@ -44,25 +44,8 @@ func grab():
 
 
 func release():
-	print("Let Go")
+	#print("Let Go")
 	held = false
 	PlayerGlobals.is_player_holding = false
 	if grav_mod:
 		grav_mod.GravOn = true
-
-
-
-#func _input(event: InputEvent) -> void:
-	#if event.is_action_pressed("grasp"):
-		#if held:
-			#print("Let Go")
-			#held = false
-			#if grav_mod:
-				#grav_mod.GravOn = true
-			#holdable_object.set_collision_layer_value(2, true)
-		#elif not held:
-			#print("Grab")
-			#held = true
-			#if grav_mod:
-				#grav_mod.GravOn = false
-			#holdable_object.set_collision_layer_value(2, false)
