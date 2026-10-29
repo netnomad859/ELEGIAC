@@ -59,21 +59,34 @@ func _physics_process(_delta: float) -> void:
 	
 	# DMCA'd for Mario copyright infringement
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
+		velocity += GlobalGravity.gravity_dir * jump_velocity * -1
 	
 	# Walking simulator
 	var input_dir := Input.get_vector("strafe_left", "strafe_right", "forward", "backpedal")
 	var direction := Vector3(input_dir.x, 0, input_dir.y)
 	direction = direction.rotated(Vector3.UP, look_rot.x)
-	# TEST: This code rotates the player's motion to match the gravity
-	#direction = direction * transform.basis
+	direction = direction * transform.basis.transposed()
 	
 	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
+		if GlobalGravity.gravity_dir == Vector3.UP or GlobalGravity.gravity_dir == Vector3.DOWN:
+			velocity.x = direction.x * speed
+			velocity.z = direction.z * speed
+		elif GlobalGravity.gravity_dir == Vector3.LEFT or GlobalGravity.gravity_dir == Vector3.RIGHT:
+			velocity.y = direction.y * speed
+			velocity.z = direction.z * speed
+		else:
+			velocity.y = direction.y * speed
+			velocity.x = direction.x * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.z = move_toward(velocity.z, 0, speed)
+		if GlobalGravity.gravity_dir == Vector3.UP or GlobalGravity.gravity_dir == Vector3.DOWN:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			velocity.z = move_toward(velocity.z, 0, speed)
+		elif GlobalGravity.gravity_dir == Vector3.LEFT or GlobalGravity.gravity_dir == Vector3.RIGHT:
+			velocity.y = move_toward(velocity.y, 0, speed)
+			velocity.z = move_toward(velocity.z, 0, speed)
+		else:
+			velocity.y = move_toward(velocity.y, 0, speed)
+			velocity.x = move_toward(velocity.x, 0, speed)
 	move_and_slide()
 
 
