@@ -15,6 +15,7 @@ func _physics_process(delta: float) -> void:
 				advance_spam_failsafe = true
 				if NextLevel:
 					print("LEVEL TRANSITION TO (", NextLevel, ") HERE")
+					GlobalGravity.gravity_dir = Vector3.DOWN
 					get_tree().call_deferred("change_scene_to_packed", NextLevel)
 				else:
 					push_error("Cannot load nonexistent level.")
