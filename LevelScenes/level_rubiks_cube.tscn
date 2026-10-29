@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ctwpbxdwpmnl3"]
+
+[ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Interactables/player.tscn" id="1_0r1or"]
+[ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Mesh Libraries/Actual Libraries/hospital_room_tileset13.meshlib" id="3_rpmvx"]
+[ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="5_svlbl"]
+[ext_resource type="PackedScene" uid="uid://w45fgw3f1n0q" path="res://Interactables/switch.tscn" id="6_p3lsq"]
+
+[node name="Level3" type="Node3D" unique_id=320184923]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=227733262]
+transform = Transform3D(0.5522596, -0.6066928, -0.5717808, 0.4403491, 0.7946587, -0.4178641, 0.70788574, -0.021013886, 0.70601445, 0, 5, 0)
+light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
+light_energy = 0.2
+shadow_enabled = true
+shadow_reverse_cull_face = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1058442414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+omni_range = 20.0
+
+[node name="Player" parent="." unique_id=11459470 node_paths=PackedStringArray("debug_camera") instance=ExtResource("1_0r1or")]
+transform = Transform3D(0.9388232, 0, -0.34439903, 0, 1, 0, 0.34439903, 0, 0.9388232, -2.4142137, 1, 2.4142137)
+debug_camera = NodePath("")
+
+[node name="Mesh" parent="Player" index="2" unique_id=1072326121]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="GridMap" type="GridMap" parent="." unique_id=501597073]
+mesh_library = ExtResource("3_rpmvx")
+cell_center_y = false
+cell_scale = 2.0
+data = {
+"cells": PackedInt32Array(65535, 65534, 0, 0, 65534, 0, 65534, 65535, 1048576, 65534, 0, 1048576, 0, 1, 655360, 65535, 1, 655360, 1, 0, 1441792, 1, 65535, 1441792, 1, 1, 1441793, 65534, 1, 655361, 65534, 65534, 1048577, 1, 65534, 1, 0, 65535, 2, 0, 0, 2, 65535, 0, 2, 65535, 65535, 2)
+}
+
+[node name="DefaultLevelEnvironment" parent="." unique_id=1544897547 instance=ExtResource("5_svlbl")]
+
+[node name="Switch" parent="." unique_id=794362914 instance=ExtResource("6_p3lsq")]
+transform = Transform3D(-1.7484555e-07, 0, -4, 0, 4, 0, 4, 0, -1.7484555e-07, 0, 3, -4)
+new_direction = Vector3(0, 0, -1)
+
+[node name="Switch2" parent="." unique_id=675822913 instance=ExtResource("6_p3lsq")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -4, 3, 0)
+new_direction = Vector3(-1, 0, 0)
+
+[node name="Switch3" parent="." unique_id=1130621451 instance=ExtResource("6_p3lsq")]
+transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, 0, 3, 4)
+new_direction = Vector3(0, 0, 1)
+
+[node name="Switch4" parent="." unique_id=430958159 instance=ExtResource("6_p3lsq")]
+transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, 4, 3, 0)
+new_direction = Vector3(1, 0, 0)
+
+[node name="Switch5" parent="." unique_id=1748766123 instance=ExtResource("6_p3lsq")]
+transform = Transform3D(1.7484555e-07, 4, 1.5285484e-14, 4, -1.7484555e-07, 3.496911e-07, 3.496911e-07, 0, -4, 0, 0, 0)
+new_direction = Vector3(0, -1, 0)
+
+[node name="Switch6" parent="." unique_id=916973751 instance=ExtResource("6_p3lsq")]
+transform = Transform3D(1.7484555e-07, -4, 1.5285484e-14, -4, -1.7484555e-07, -3.496911e-07, 3.496911e-07, 0, -4, 0, 6, 0)
+
+[editable path="Player"]
