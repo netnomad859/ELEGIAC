@@ -8,20 +8,37 @@
 [ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="6_q788y"]
 [ext_resource type="Material" uid="uid://cgqc01xuvayl4" path="res://Assets/Materials/vantablack.tres" id="7_e1oml"]
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_jhp7h"]
+plane = Plane(0, 0, -1, 0)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_jhp7h"]
 flip_faces = true
 size = Vector2(4, 4)
 orientation = 2
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_e1oml"]
+plane = Plane(-1, 0, 0, 0)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_hnx62"]
 flip_faces = true
-size = Vector2(20, 4)
+size = Vector2(2, 4)
+orientation = 0
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_kou2o"]
+plane = Plane(1, 0, 0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e1oml"]
+size = Vector2(2, 4)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kou2o"]
+size = Vector2(4, 4)
 orientation = 0
 
 [node name="Level2" type="Node3D" unique_id=320184923]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=227733262]
-transform = Transform3D(0.905738, -0.4126996, 0.0965305, 0.3866205, 0.8978166, 0.21083179, -0.17367685, -0.15363763, 0.9727445, 0, 5, 0)
+transform = Transform3D(0.033053212, -0.53093827, 0.84676564, 0.41323802, 0.77867883, 0.47211605, -0.910023, 0.33431083, 0.2451417, 0, 5, 0)
 light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
 light_energy = 0.2
 shadow_enabled = true
@@ -35,14 +52,14 @@ debug_camera = NodePath("../DebugCamera")
 transform = Transform3D(0.7071068, -3.0267984e-09, 0.70710677, 0, 1, 0, -0.7071068, 0, 0.7071068, 10, 4, 10)
 
 [node name="ObjectiveBox" parent="." unique_id=268187489 instance=ExtResource("2_kbe63")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8144425, 0.7240751, -13.39575)
 
 [node name="GridMap" type="GridMap" parent="." unique_id=501597073]
 mesh_library = ExtResource("4_tvsdh")
 cell_center_y = false
 cell_scale = 2.0
 data = {
-"cells": PackedInt32Array(65535, 0, 1048578, 0, 0, 1048578, 0, 65535, 1048578, 65535, 65535, 1048578, 65535, 65534, 1048578, 0, 65534, 1048578, 65534, 1, 655361, 1, 1, 1441793, 65535, 1, 655368, 0, 1, 655368, 65534, 65534, 1048581, 1, 65534, 1441797, 65534, 65533, 1048579, 65534, 65530, 1048584, 65534, 65529, 1048584, 1, 65533, 1441800, 1, 65529, 1441797, 65535, 65533, 1441794, 65535, 65532, 1441794, 65535, 65531, 1441794, 65535, 65530, 1441794, 0, 65530, 1441794, 0, 65531, 1441794, 0, 65532, 1441794, 0, 65533, 1441794, 65535, 65529, 1441794, 65535, 65528, 1441794, 65535, 65527, 8, 0, 65527, 8, 0, 65528, 1441794, 0, 65529, 1441794, 1, 65535, 1441796, 1, 0, 1441795, 1, 65531, 1441792, 1, 65532, 1441792, 1, 65528, 1441792, 65534, 65535, 1048584, 65534, 0, 1048576, 65534, 65532, 1048576, 65534, 65531, 1048576, 65534, 65528, 1048576, 65534, 65527, 1048577, 1, 65530, 1441795, 1, 65527, 1, 65533, 65532, 1441803, 2, 65532, 1048587, 2, 1, 1048587, 65533, 1, 1441803, 65533, 65527, 1441803, 2, 65527, 1048587, 65535, 65526, 655370, 0, 65526, 655370, 65535, 65525, 655368, 0, 65525, 655368, 65534, 65525, 655361, 1, 65525, 1441793, 65534, 65522, 1048577, 1, 65522, 1, 65534, 65524, 1048576, 65534, 65523, 1048576, 65535, 65522, 0, 0, 65522, 0, 1, 65523, 1441792, 1, 65524, 1441792, 65535, 65524, 1441794, 65535, 65523, 1441794, 0, 65523, 1441794, 0, 65524, 1441794, 65534, 65526, 1441803, 1, 65526, 1048587, 65535, 2, 10, 0, 2, 10, 65533, 65535, 10, 65533, 65530, 10, 65533, 65529, 10, 2, 65533, 1441802)
+"cells": PackedInt32Array(65535, 0, 1048578, 0, 0, 1048578, 0, 65535, 1048578, 65535, 65535, 1048578, 65535, 65534, 1048578, 0, 65534, 1048578, 65534, 1, 655361, 1, 1, 1441793, 65535, 1, 655368, 0, 1, 655368, 65534, 65534, 1048581, 1, 65534, 1441797, 65534, 65533, 1048579, 65534, 65530, 1048584, 65534, 65529, 1048584, 1, 65533, 1441800, 1, 65529, 1441797, 65535, 65533, 1441794, 65535, 65532, 1441794, 65535, 65531, 1441794, 65535, 65530, 1441794, 0, 65530, 1441794, 0, 65531, 1441794, 0, 65532, 1441794, 0, 65533, 1441794, 65535, 65529, 1441794, 65535, 65528, 1441794, 65535, 65527, 8, 0, 65527, 8, 0, 65528, 1441794, 0, 65529, 1441794, 1, 65535, 1441796, 1, 0, 1441795, 1, 65531, 1441792, 1, 65532, 1441792, 1, 65528, 1441792, 65534, 65535, 1048584, 65534, 0, 1048576, 65534, 65532, 1048576, 65534, 65531, 1048576, 65534, 65528, 1048576, 65534, 65527, 1048577, 1, 65530, 1441795, 1, 65527, 1, 65533, 65532, 1441803, 2, 65532, 1048587, 2, 1, 1048587, 65533, 1, 1441803, 65533, 65527, 1441803, 2, 65527, 1048587, 65535, 65526, 655370, 0, 65526, 655370, 65535, 65525, 655368, 0, 65525, 655368, 65534, 65525, 655361, 1, 65525, 1441793, 65534, 65522, 1048577, 1, 65522, 1, 65534, 65524, 1048576, 65534, 65523, 1048576, 65535, 65522, 0, 0, 65522, 0, 1, 65523, 1441792, 1, 65524, 1441792, 65535, 65524, 1441794, 65535, 65523, 1441794, 0, 65523, 1441794, 0, 65524, 1441794, 65535, 2, 10, 0, 2, 10, 65533, 65535, 10, 65533, 65530, 10, 65533, 65529, 10, 2, 65533, 1441802, 1, 65526, 1048587, 65534, 65526, 1441803)
 }
 
 [node name="DramaticSpotlight" type="SpotLight3D" parent="." unique_id=44907830]
@@ -58,19 +75,46 @@ NextLevel = ExtResource("6_e1oml")
 
 [node name="DefaultLevelEnvironment" parent="." unique_id=1544897547 instance=ExtResource("6_q788y")]
 
-[node name="ObscuringScreen" type="MeshInstance3D" parent="." unique_id=540240837]
+[node name="Boundary1" type="StaticBody3D" parent="." unique_id=356166354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4.069229)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary1" unique_id=1390051069]
+shape = SubResource("WorldBoundaryShape3D_jhp7h")
+
+[node name="ObscuringScreen" type="MeshInstance3D" parent="Boundary1" unique_id=540240837]
 mesh = SubResource("PlaneMesh_jhp7h")
 surface_material_override/0 = ExtResource("7_e1oml")
 
-[node name="ObscuringScreen2" type="MeshInstance3D" parent="." unique_id=1816518093]
+[node name="Boundary2" type="StaticBody3D" parent="." unique_id=1718321138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.049472, 2, -8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary2" unique_id=1231266683]
+shape = SubResource("WorldBoundaryShape3D_e1oml")
+
+[node name="ObscuringScreen2" type="MeshInstance3D" parent="Boundary2" unique_id=1816518093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 mesh = SubResource("PlaneMesh_hnx62")
 surface_material_override/0 = ExtResource("7_e1oml")
 
-[node name="ObscuringScreen3" type="MeshInstance3D" parent="." unique_id=1498426874]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.0751824, 2, -8)
+[node name="LightBlockingScreen" type="MeshInstance3D" parent="Boundary2" unique_id=1437528201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.972611, 0, -11)
 mesh = SubResource("PlaneMesh_hnx62")
+surface_material_override/0 = ExtResource("7_e1oml")
+
+[node name="Boundary3" type="StaticBody3D" parent="." unique_id=356492296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0751824, 2, -8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary3" unique_id=396722390]
+shape = SubResource("WorldBoundaryShape3D_kou2o")
+
+[node name="ObscuringScreen3" type="MeshInstance3D" parent="Boundary3" unique_id=1498426874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+mesh = SubResource("PlaneMesh_e1oml")
+surface_material_override/0 = ExtResource("7_e1oml")
+
+[node name="ObscuringScreen4" type="MeshInstance3D" parent="Boundary3" unique_id=752323676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+mesh = SubResource("PlaneMesh_kou2o")
 surface_material_override/0 = ExtResource("7_e1oml")
 
 [editable path="Player"]
