@@ -7,11 +7,19 @@
 [ext_resource type="PackedScene" uid="uid://dcyjc008p0qyo" path="res://LevelEnvironment/incinerator.tscn" id="5_3nml0"]
 [ext_resource type="PackedScene" uid="uid://3ymtc43mwxfu" path="res://LevelScenes/level_1.tscn" id="6_nax1j"]
 [ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="7_pgv7p"]
+[ext_resource type="Material" uid="uid://cgqc01xuvayl4" path="res://Assets/Materials/vantablack.tres" id="8_qp7y7"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_igxq5"]
+plane = Plane(0, 0, 1, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wohij"]
+size = Vector2(2, 4)
+orientation = 2
 
 [node name="Level3" type="Node3D" unique_id=320184923]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=227733262]
-transform = Transform3D(0.9127815, -0.40839413, 0.0066412683, 0.40617558, 0.90929586, 0.09056705, -0.043025933, -0.079970405, 0.9958683, 0, 5, 0)
+transform = Transform3D(0.5522596, -0.6066928, -0.5717808, 0.4403491, 0.7946587, -0.4178641, 0.70788574, -0.021013886, 0.70601445, 0, 5, 0)
 light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
 light_energy = 0.2
 shadow_enabled = true
@@ -33,23 +41,34 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 transform = Transform3D(0.7071068, -3.0267984e-09, 0.70710677, 0, 1, 0, -0.7071068, 0, 0.7071068, 10, 4, 10)
 
 [node name="ObjectiveBox" parent="." unique_id=268187489 instance=ExtResource("2_qp7y7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.736621, 1, 0.38870335)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.263379, 1, 0.38870335)
 
 [node name="GridMap" type="GridMap" parent="." unique_id=501597073]
 mesh_library = ExtResource("4_igxq5")
 cell_center_y = false
 cell_scale = 2.0
 data = {
-"cells": PackedInt32Array(65533, 65533, 1048577, 65533, 2, 655361, 2, 65533, 1, 2, 2, 1441793, 65533, 1, 1048581, 65533, 65534, 1048579, 65533, 0, 1048580, 65533, 65535, 1048580, 2, 65535, 1441796, 2, 0, 1441796, 0, 2, 655364, 65535, 2, 655364, 2, 65534, 1441797, 1, 2, 655365, 2, 1, 1441795, 65534, 2, 655363, 1, 1, 655362, 0, 1, 655362, 65535, 1, 655362, 65534, 1, 655362, 65534, 0, 655362, 65534, 65535, 655362, 65534, 65534, 655362, 65535, 65534, 655362, 0, 65534, 655362, 1, 65534, 655362, 1, 65535, 655362, 1, 0, 655362, 65534, 65533, 0, 65535, 65533, 0, 0, 65533, 0, 1, 65533, 0, 65535, 0, 1048578, 65535, 65535, 1048578, 0, 65535, 1048578, 0, 0, 1048578)
+"cells": PackedInt32Array(65533, 65533, 1048577, 65533, 2, 655361, 2, 65533, 1, 2, 2, 1441793, 65533, 1, 1048581, 65533, 65534, 1048579, 65533, 0, 1048580, 65533, 65535, 1048580, 2, 65535, 1441796, 2, 0, 1441796, 0, 2, 655364, 65535, 2, 655364, 2, 65534, 1441797, 1, 2, 655365, 2, 1, 1441795, 65534, 2, 655363, 1, 1, 655362, 0, 1, 655362, 65535, 1, 655362, 65534, 1, 655362, 65534, 0, 655362, 65534, 65535, 655362, 65534, 65534, 655362, 65535, 65534, 655362, 0, 65534, 655362, 1, 65534, 655362, 1, 65535, 655362, 1, 0, 655362, 65534, 65533, 8, 65535, 65533, 0, 0, 65533, 5, 1, 65533, 3, 65535, 0, 1048578, 65535, 65535, 1048578, 0, 65535, 1048578, 0, 0, 1048578, 65533, 65532, 655371, 2, 65532, 655371, 65534, 65532, 655370)
 }
 
 [node name="Incinerator" parent="." unique_id=1876894657 instance=ExtResource("5_3nml0")]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, -0.98595166, 5.960943, -0.99156725)
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 3.0140483, 5.960943, 1.0084327)
 NextLevel = ExtResource("6_nax1j")
 
 [node name="DefaultLevelEnvironment" parent="." unique_id=1544897547 instance=ExtResource("7_pgv7p")]
 
 [node name="GravSwitchA" parent="." unique_id=794362914 instance=ExtResource("3_wohij")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 2, -6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5, 2, -6)
+
+[node name="Boundary" type="StaticBody3D" parent="." unique_id=1739912222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -5.9202743)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary" unique_id=1299262901]
+shape = SubResource("WorldBoundaryShape3D_igxq5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary" unique_id=3715711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.10799837)
+mesh = SubResource("PlaneMesh_wohij")
+surface_material_override/0 = ExtResource("8_qp7y7")
 
 [editable path="Player"]
