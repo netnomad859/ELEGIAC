@@ -115,4 +115,4 @@ func update_selected_obj(new_obj):
 	if not new_obj == null and new_obj.has_node("InteractionModule"):
 		new_obj.get_node("InteractionModule").select()
 	PlayerGlobals.selected_obj = new_obj
-	print(PlayerGlobals.selected_obj)
+	#print(PlayerGlobals.selected_obj)
