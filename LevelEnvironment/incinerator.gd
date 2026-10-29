@@ -3,6 +3,11 @@ extends Area3D
 @export var NextLevel : PackedScene
 var advance_spam_failsafe: bool = false
 
+func _ready():
+	if not NextLevel:
+		print("LOAD_ERROR: Next level not found")
+		push_error("Failed to load next level.")
+
 func _physics_process(delta: float) -> void:
 	if not advance_spam_failsafe:
 		for box: ObjectiveBox in get_overlapping_bodies():
@@ -12,7 +17,7 @@ func _physics_process(delta: float) -> void:
 					print("LEVEL TRANSITION TO (", NextLevel, ") HERE")
 					get_tree().call_deferred("change_scene_to_packed", NextLevel)
 				else:
-					push_error("Next level not found.")
+					push_error("Cannot load nonexistent level.")
 
 
 func _on_body_exited(body: Node3D) -> void:
