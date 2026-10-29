@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ctwpbxdwpmnl3"]
 
 [ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Interactables/player.tscn" id="1_0r1or"]
+[ext_resource type="PackedScene" uid="uid://bu5q7vcgn1c8j" path="res://Interactables/objective_box.tscn" id="2_f1mip"]
 [ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Mesh Libraries/Actual Libraries/hospital_room_tileset13.meshlib" id="3_rpmvx"]
 [ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="5_svlbl"]
 [ext_resource type="PackedScene" uid="uid://w45fgw3f1n0q" path="res://Interactables/switch.tscn" id="6_p3lsq"]
@@ -18,9 +19,8 @@ shadow_reverse_cull_face = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 omni_range = 20.0
 
-[node name="Player" parent="." unique_id=11459470 node_paths=PackedStringArray("debug_camera") instance=ExtResource("1_0r1or")]
+[node name="Player" parent="." unique_id=11459470 instance=ExtResource("1_0r1or")]
 transform = Transform3D(0.9388232, 0, -0.34439903, 0, 1, 0, 0.34439903, 0, 0.9388232, -2.4142137, 1, 2.4142137)
-debug_camera = NodePath("")
 
 [node name="Mesh" parent="Player" index="2" unique_id=1072326121]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
@@ -57,5 +57,8 @@ new_direction = Vector3(0, -1, 0)
 
 [node name="Switch6" parent="." unique_id=916973751 instance=ExtResource("6_p3lsq")]
 transform = Transform3D(1.7484555e-07, -4, 1.5285484e-14, -4, -1.7484555e-07, -3.496911e-07, 3.496911e-07, 0, -4, 0, 6, 0)
+
+[node name="ObjectiveBox" parent="." unique_id=1123816014 instance=ExtResource("2_f1mip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -2)
 
 [editable path="Player"]
