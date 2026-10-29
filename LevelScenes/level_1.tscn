@@ -3,9 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Interactables/player.tscn" id="1_cplye"]
 [ext_resource type="PackedScene" uid="uid://bu5q7vcgn1c8j" path="res://Interactables/objective_box.tscn" id="2_h26g7"]
 [ext_resource type="PackedScene" uid="uid://w45fgw3f1n0q" path="res://Interactables/switch.tscn" id="3_ydepn"]
-[ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Models/hospital_room_tileset13.meshlib" id="4_neehl"]
+[ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Mesh Libraries/Actual Libraries/hospital_room_tileset13.meshlib" id="4_neehl"]
 [ext_resource type="PackedScene" uid="uid://dcyjc008p0qyo" path="res://LevelEnvironment/incinerator.tscn" id="5_hbppi"]
 [ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="6_ehtaw"]
+[ext_resource type="PackedScene" uid="uid://b0ktmsgo73kkf" path="res://LevelScenes/level_2.tscn" id="6_sjlvs"]
 
 [node name="Level1" type="Node3D" unique_id=320184923]
 
@@ -48,6 +49,7 @@ data = {
 
 [node name="Incinerator" parent="." unique_id=1876894657 instance=ExtResource("5_hbppi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7105026, 0.05, 0.58494186)
+NextLevel = ExtResource("6_sjlvs")
 
 [node name="DefaultLevelEnvironment" parent="." unique_id=1544897547 instance=ExtResource("6_ehtaw")]
 
