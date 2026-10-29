@@ -29,7 +29,7 @@ shape = SubResource("CapsuleShape3D_vnqr4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="MainCamera" type="Camera3D" parent="Head" unique_id=331004592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
 current = true
 
 [node name="GraspDetector" type="RayCast3D" parent="Head/MainCamera" unique_id=545685973]
