@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://w45fgw3f1n0q" path="res://Interactables/switch.tscn" id="3_x4lv3"]
 [ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Mesh Libraries/Actual Libraries/hospital_room_tileset13.meshlib" id="4_tvsdh"]
 [ext_resource type="PackedScene" uid="uid://dcyjc008p0qyo" path="res://LevelEnvironment/incinerator.tscn" id="5_mow7m"]
-[ext_resource type="PackedScene" uid="uid://3ymtc43mwxfu" path="res://LevelScenes/level_1.tscn" id="6_e1oml"]
+[ext_resource type="PackedScene" uid="uid://dl5hes6rxk42q" path="res://LevelScenes/level_3.tscn" id="6_e1oml"]
 [ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="6_q788y"]
 
 [node name="Level2" type="Node3D" unique_id=320184923]
