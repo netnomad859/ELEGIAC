@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://w45fgw3f1n0q" path="res://Interactables/switch.tscn" id="3_wohij"]
 [ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Mesh Libraries/Actual Libraries/hospital_room_tileset13.meshlib" id="4_igxq5"]
 [ext_resource type="PackedScene" uid="uid://dcyjc008p0qyo" path="res://LevelEnvironment/incinerator.tscn" id="5_3nml0"]
-[ext_resource type="PackedScene" uid="uid://ctwpbxdwpmnl3" path="res://LevelScenes/level_rubiks_cube.tscn" id="5_qp7y7"]
+[ext_resource type="PackedScene" uid="uid://ce7p0xaav8bem" path="res://LevelScenes/demo_end.tscn" id="5_qp7y7"]
 [ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="7_pgv7p"]
 [ext_resource type="Material" uid="uid://cgqc01xuvayl4" path="res://Assets/Materials/vantablack.tres" id="8_qp7y7"]
 

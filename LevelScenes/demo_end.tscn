@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ce7p0xaav8bem"]
+
+[node name="DemoEnd" type="Control" unique_id=1625981674]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1658009211]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.051970966, 0.05197096, 0.05197095, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=265859018]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/CenterContainer" unique_id=1350265212]
+layout_mode = 2
+
+[node name="DEMO FINISHED" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=673142129]
+z_index = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "DEMO FINISHED"
+
+[node name="Label" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=103670685]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Thanks for Playing!"
+horizontal_alignment = 1
