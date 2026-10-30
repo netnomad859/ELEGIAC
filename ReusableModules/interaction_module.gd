@@ -30,8 +30,10 @@ func _input(event: InputEvent) -> void:
 
 
 func select():
-	get_parent().get_node("Mesh").set_instance_shader_parameter("active", true)
+	pass
+	#get_parent().get_node("Mesh").set_instance_shader_parameter("active", true)
 
 
 func deselect():
-	get_parent().get_node("Mesh").set_instance_shader_parameter("active", false)
+	pass
+	#get_parent().get_node("Mesh").set_instance_shader_parameter("active", false)

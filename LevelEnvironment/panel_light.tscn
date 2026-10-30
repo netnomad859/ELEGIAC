@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bs17k2oqrkqbb"]
+
+[ext_resource type="PackedScene" uid="uid://c7v0r1qa77ld5" path="res://Assets/Models/Light.fbx" id="1_1w7n6"]
+
+[node name="Light" unique_id=529786645 instance=ExtResource("1_1w7n6")]
