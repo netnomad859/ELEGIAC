@@ -1,6 +1,6 @@
 extends Area3D
 
-@export var NextLevel : PackedScene
+@export_file() var NextLevel
 var advance_spam_failsafe: bool = false
 
 func _ready():
@@ -8,7 +8,7 @@ func _ready():
 		print("LOAD_ERROR: Next level not found")
 		push_error("Failed to load next level.")
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not advance_spam_failsafe:
 		for box: ObjectiveBox in get_overlapping_bodies():
 			if box.is_on_floor() and not PlayerGlobals.is_player_holding:
@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 				if NextLevel:
 					print("LEVEL TRANSITION TO (", NextLevel, ") HERE")
 					GlobalGravity.gravity_dir = Vector3.DOWN
-					get_tree().call_deferred("change_scene_to_packed", NextLevel)
+					get_tree().call_deferred("change_scene_to_file", NextLevel)
 				else:
 					push_error("Cannot load nonexistent level.")
 
