@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://bu5q7vcgn1c8j" path="res://Interactables/objective_box.tscn" id="2_kbe63"]
 [ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Mesh Libraries/Actual Libraries/hospital_room_tileset13.meshlib" id="4_tvsdh"]
 [ext_resource type="PackedScene" uid="uid://dcyjc008p0qyo" path="res://LevelEnvironment/incinerator.tscn" id="5_mow7m"]
-[ext_resource type="PackedScene" uid="uid://dl5hes6rxk42q" path="res://LevelScenes/level_3.tscn" id="6_e1oml"]
 [ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="6_q788y"]
 [ext_resource type="Material" uid="uid://cgqc01xuvayl4" path="res://Assets/Materials/vantablack.tres" id="7_e1oml"]
 
@@ -48,11 +47,15 @@ shadow_reverse_cull_face = true
 transform = Transform3D(0.99999994, 0, 1.7484554e-07, 0, 1, 0, -1.7484554e-07, 0, 0.99999994, -1.4142135, 1, 1.4142135)
 debug_camera = NodePath("../DebugCamera")
 
+[node name="MainCamera" parent="Player/Head" parent_id_path=PackedInt32Array(11459470, 196516323) index="0" unique_id=331004592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+
 [node name="DebugCamera" type="Camera3D" parent="." unique_id=526056110]
 transform = Transform3D(0.7071068, -3.0267984e-09, 0.70710677, 0, 1, 0, -0.7071068, 0, 0.7071068, 10, 4, 10)
 
 [node name="ObjectiveBox" parent="." unique_id=268187489 instance=ExtResource("2_kbe63")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8144425, 0.7240751, -13.39575)
+script = null
 
 [node name="GridMap" type="GridMap" parent="." unique_id=501597073]
 mesh_library = ExtResource("4_tvsdh")
@@ -71,7 +74,7 @@ spot_angle = 31.1
 
 [node name="Incinerator" parent="." unique_id=1876894657 instance=ExtResource("5_mow7m")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.05, -24)
-NextLevel = ExtResource("6_e1oml")
+NextLevel = "uid://dl5hes6rxk42q"
 
 [node name="DefaultLevelEnvironment" parent="." unique_id=1544897547 instance=ExtResource("6_q788y")]
 

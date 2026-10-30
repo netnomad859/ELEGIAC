@@ -18,5 +18,4 @@ shape = SubResource("BoxShape3D_jhp7h")
 [node name="Incerorater" parent="." unique_id=1191428289 instance=ExtResource("2_4mle2")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -3.75, 0)
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

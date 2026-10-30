@@ -5,7 +5,6 @@
 [ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Mesh Libraries/Actual Libraries/hospital_room_tileset13.meshlib" id="4_neehl"]
 [ext_resource type="PackedScene" uid="uid://dcyjc008p0qyo" path="res://LevelEnvironment/incinerator.tscn" id="5_hbppi"]
 [ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="6_ehtaw"]
-[ext_resource type="PackedScene" uid="uid://b0ktmsgo73kkf" path="res://LevelScenes/level_2.tscn" id="6_sjlvs"]
 [ext_resource type="Material" uid="uid://cgqc01xuvayl4" path="res://Assets/Materials/vantablack.tres" id="7_sjlvs"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_jhp7h"]
@@ -34,11 +33,15 @@ omni_range = 20.0
 transform = Transform3D(0.99999994, 0, 1.7484554e-07, 0, 1, 0, -1.7484554e-07, 0, 0.99999994, 0, 1, 3)
 debug_camera = NodePath("../DebugCamera")
 
+[node name="MainCamera" parent="Player/Head" parent_id_path=PackedInt32Array(11459470, 196516323) index="0" unique_id=331004592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+
 [node name="DebugCamera" type="Camera3D" parent="." unique_id=526056110]
 transform = Transform3D(0.7071068, -3.0267984e-09, 0.70710677, 0, 1, 0, -0.7071068, 0, 0.7071068, 10, 4, 10)
 
 [node name="ObjectiveBox" parent="." unique_id=268187489 instance=ExtResource("2_h26g7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.75, 1)
+script = null
 
 [node name="GridMap" type="GridMap" parent="." unique_id=501597073]
 mesh_library = ExtResource("4_neehl")
@@ -50,7 +53,7 @@ data = {
 
 [node name="Incinerator" parent="." unique_id=1876894657 instance=ExtResource("5_hbppi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.05, -3)
-NextLevel = ExtResource("6_sjlvs")
+NextLevel = "uid://b0ktmsgo73kkf"
 
 [node name="DefaultLevelEnvironment" parent="." unique_id=1544897547 instance=ExtResource("6_ehtaw")]
 
