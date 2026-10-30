@@ -53,9 +53,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
 [node name="DebugCamera" type="Camera3D" parent="." unique_id=526056110]
 transform = Transform3D(0.7071068, -3.0267984e-09, 0.70710677, 0, 1, 0, -0.7071068, 0, 0.7071068, 10, 4, 10)
 
-[node name="ObjectiveBox" parent="." unique_id=268187489 instance=ExtResource("2_kbe63")]
+[node name="ObjectiveBox" parent="." unique_id=1123816014 instance=ExtResource("2_kbe63")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8144425, 0.7240751, -13.39575)
-script = null
 
 [node name="GridMap" type="GridMap" parent="." unique_id=501597073]
 mesh_library = ExtResource("4_tvsdh")
