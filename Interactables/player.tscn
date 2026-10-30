@@ -17,6 +17,7 @@ material = ExtResource("2_3w5s4")
 
 [node name="Player" type="CharacterBody3D" unique_id=11459470 node_paths=PackedStringArray("head", "camera", "grasp_detector")]
 collision_layer = 4
+collision_mask = 9
 script = ExtResource("1_v0iea")
 head = NodePath("Head")
 camera = NodePath("Head/MainCamera")

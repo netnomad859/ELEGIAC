@@ -11,7 +11,7 @@
 [sub_resource type="BoxMesh" id="BoxMesh_xkb4e"]
 
 [node name="ObjectiveBox" type="CharacterBody3D" unique_id=1123816014]
-collision_layer = 2
+collision_layer = 10
 collision_mask = 3
 script = ExtResource("1_5sqrx")
 metadata/_custom_type_script = "uid://33bxc2818w17"

@@ -36,16 +36,22 @@ func toggle_grab():
 
 
 func grab():
-	#print("Grab")
 	held = true
 	PlayerGlobals.is_player_holding = true
+	# NOTE: If we ever update the Physical Objects layer to be
+	# something else, CHANGE THIS NUMBER TO THE NEW ONE
+											 #v
+	holdable_object.set_collision_layer_value(4, false)
 	if grav_mod:
 		grav_mod.GravOn = false
 
 
 func release():
-	#print("Let Go")
 	held = false
 	PlayerGlobals.is_player_holding = false
+	# NOTE: If we ever update the Physical Objects layer to be
+	# something else, CHANGE THIS NUMBER TO THE NEW ONE
+											 #v
+	holdable_object.set_collision_layer_value(4, true)
 	if grav_mod:
 		grav_mod.GravOn = true

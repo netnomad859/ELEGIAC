@@ -80,9 +80,10 @@ grasp={
 
 [layer_names]
 
-3d_physics/layer_1="Solids"
+3d_physics/layer_1="Level"
 3d_physics/layer_2="Interactables"
 3d_physics/layer_3="Player"
+3d_physics/layer_4="Physical Objects"
 
 [physics]
 
