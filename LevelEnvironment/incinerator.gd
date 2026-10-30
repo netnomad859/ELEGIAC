@@ -10,7 +10,7 @@ func _ready():
 
 func _physics_process(_delta: float) -> void:
 	if not advance_spam_failsafe:
-		for box: ObjectiveBox in get_overlapping_bodies():
+		for box in get_overlapping_bodies():
 			if box.is_on_floor() and not PlayerGlobals.is_player_holding:
 				advance_spam_failsafe = true
 				if NextLevel:
