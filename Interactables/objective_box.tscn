@@ -12,7 +12,7 @@
 
 [node name="ObjectiveBox" type="CharacterBody3D" unique_id=1123816014]
 collision_layer = 10
-collision_mask = 3
+collision_mask = 9
 script = ExtResource("1_5sqrx")
 metadata/_custom_type_script = "uid://33bxc2818w17"
 
