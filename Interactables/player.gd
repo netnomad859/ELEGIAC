@@ -22,7 +22,6 @@ var use_debug_cam: bool = false
 var is_holding: bool = false
 #endregion
 
-
 func _ready():
 	# Upon start of game, set the mouse mode to captured so mouse
 	# movement isn't limited to the sides of the screen.
@@ -67,6 +66,21 @@ func _physics_process(_delta: float) -> void:
 	direction = direction.rotated(Vector3.UP, look_rot.x)
 	direction = direction * transform.basis.transposed()
 	
+	# I hate this movement code, it only works in the six
+	# directions and I'm sure there's a more elegant way to 
+	# implement this. Overwriting the player's velocity every frame
+	# doesn't work if we also set the movement in the direction
+	# of gravity (since the downwards acceleration is at best ignored
+	# and at worst overwrites gravity altogether) so I have to do
+	# this spaghetti if-else nonsense to leave the gravity axis
+	# untouched.
+	#
+	# POSSIBLE SOLUTIONS:
+	# - Instead of overwriting player gravity every frame, ADD to
+	#	it every frame. This does cause the problem of sliding around,
+	#	but with proper implementation (for example, a way to reduce
+	#	the player's directional force the closer they get to the "target
+	#	speed") we wouldn't have to do any of this nonsense at all.
 	if direction:
 		if GlobalGravity.gravity_dir == Vector3.UP or GlobalGravity.gravity_dir == Vector3.DOWN:
 			velocity.x = direction.x * speed
