@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dijxfusqli6bs"]
+
+[ext_resource type="Theme" uid="uid://ddhsh7taiifd1" path="res://UI/main_menu_theme.tres" id="1_p8ccj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1mcr8"]
+font_size = 50
+
+[node name="MainMenu" type="Control" unique_id=937900540]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_p8ccj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1808622965]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19, 0.14629999, 0.14629999, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=390355857]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.5
+offset_right = 99.5
+offset_bottom = 69.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 150
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=134233312]
+layout_mode = 2
+text = "ELEGIAC"
+label_settings = SubResource("LabelSettings_1mcr8")
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=779323927]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -41.0
+offset_top = -142.0
+offset_right = 41.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 80
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2" unique_id=1831835619]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Button" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=264264618]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Play"
+
+[node name="Button2" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=552675168]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Settings"
+
+[node name="Button3" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=1419562863]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Credits"
+
+[node name="Button4" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=1018904460]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Quit"
