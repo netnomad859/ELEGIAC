@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dijxfusqli6bs"]
 
 [ext_resource type="Theme" uid="uid://ddhsh7taiifd1" path="res://UI/main_menu_theme.tres" id="1_p8ccj"]
+[ext_resource type="Script" uid="uid://cvjtlbgjxb1yc" path="res://UI/main_menu.gd" id="2_tk8dj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1mcr8"]
 font_size = 50
+
+[sub_resource type="Gradient" id="Gradient_1mcr8"]
+colors = PackedColorArray(1, 1, 1, 1, 0.42, 0.42, 0.42, 1)
 
 [node name="MainMenu" type="Control" unique_id=937900540]
 layout_mode = 3
@@ -13,6 +17,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_p8ccj")
+script = ExtResource("2_tk8dj")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1808622965]
 layout_mode = 1
@@ -74,7 +79,19 @@ custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Credits"
 
-[node name="Button4" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=1018904460]
+[node name="ButtonQuit" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=1018904460]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Quit"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1996998587]
+position = Vector2(581, 204)
+lifetime = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(100, 1)
+scale_amount_max = 1.5
+color = Color(0.67, 0, 0, 1)
+color_ramp = SubResource("Gradient_1mcr8")
+
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/ButtonQuit" to="." method="_on_button_quit_pressed"]
