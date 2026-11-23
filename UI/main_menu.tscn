@@ -75,7 +75,7 @@ custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Settings"
 
-[node name="Button3" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=1419562863]
+[node name="ButtonCredits" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=1419562863]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Credits"
@@ -96,4 +96,5 @@ color = Color(0.67, 0, 0, 1)
 color_ramp = SubResource("Gradient_1mcr8")
 
 [connection signal="pressed" from="MarginContainer2/VBoxContainer/ButtonPlay" to="." method="_on_button_play_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/ButtonCredits" to="." method="_on_button_credits_pressed"]
 [connection signal="pressed" from="MarginContainer2/VBoxContainer/ButtonQuit" to="." method="_on_button_quit_pressed"]

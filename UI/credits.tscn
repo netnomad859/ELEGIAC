@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dfm1rqhqaotfp"]
+
+[ext_resource type="Script" uid="uid://dkpdfitqgba5p" path="res://credits.gd" id="1_ng644"]
+
+[node name="Credits" type="Control" unique_id=2129777448]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ng644")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1645548767]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=704991355]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+theme_override_constants/margin_top = 30
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=206008837]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Director[/b] - [Insert Name Here]
+
+[b]Programming[/b]
+██████ ████████
+[Insert Name Here]
+
+[b]Art and Modeling[/b]
+[Insert Names Here]
+
+[b]Writing[/b]
+[Insert Names Here]
+
+[b]Sound Design[/b]
+[Insert Names Here]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1480877701]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 40
+
+[node name="Button" type="Button" parent="MarginContainer2" unique_id=271090550]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Back"
+
+[connection signal="pressed" from="MarginContainer2/Button" to="." method="_on_button_pressed"]
