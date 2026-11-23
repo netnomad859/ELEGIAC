@@ -18,6 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_p8ccj")
 script = ExtResource("2_tk8dj")
+first_level = "uid://3ymtc43mwxfu"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1808622965]
 layout_mode = 1
@@ -64,7 +65,7 @@ layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 2
 
-[node name="Button" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=264264618]
+[node name="ButtonPlay" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=264264618]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Play"
@@ -94,4 +95,5 @@ scale_amount_max = 1.5
 color = Color(0.67, 0, 0, 1)
 color_ramp = SubResource("Gradient_1mcr8")
 
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/ButtonPlay" to="." method="_on_button_play_pressed"]
 [connection signal="pressed" from="MarginContainer2/VBoxContainer/ButtonQuit" to="." method="_on_button_quit_pressed"]
