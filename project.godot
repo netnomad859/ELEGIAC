@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GlobalGravity="*uid://5ta55hk6oo16"
 PlayerGlobals="*uid://p2c81bmtk4al"
+ConfigFileHandler="*uid://cb4jxpqpyw2l0"
 
 [file_customization]
 

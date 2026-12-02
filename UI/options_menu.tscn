@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://cbvfpa78qyjvp"]
+
+[ext_resource type="Script" uid="uid://dfberg46cjcvr" path="res://UI/options_menu.gd" id="1_1rrmv"]
+[ext_resource type="PackedScene" uid="uid://ubllnuogvb3a" path="res://UI/input_button.tscn" id="3_l1wg4"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_ls16a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1wg4"]
+bg_color = Color(0.0862745, 0.0862745, 0.0862745, 1)
+
+[node name="OptionsMenu" type="Control" unique_id=2056225869]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1rrmv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=866748096]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.262745, 0.262745, 0.262745, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1266129107]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -525.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 90
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1396456100]
+layout_mode = 2
+color = Color(0.215182, 0.215182, 0.215182, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1291189599]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/VBoxContainer" unique_id=501755200]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+current_tab = 0
+
+[node name="Video" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=1863124282]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 30
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Video" unique_id=909445233]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 80
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer" unique_id=2068576263]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Windowed" type="CheckBox" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/HBoxContainer" unique_id=426580373]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+button_group = SubResource("ButtonGroup_ls16a")
+text = "Windowed
+"
+
+[node name="Fullscreen" type="CheckBox" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/HBoxContainer" unique_id=155041006]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_ls16a")
+text = "Fullscreen"
+
+[node name="Borderless" type="CheckBox" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/HBoxContainer" unique_id=705964506]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_ls16a")
+text = "Borderless"
+
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer" unique_id=398931558]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Resolution" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/VBoxContainer" unique_id=485125659]
+layout_mode = 2
+text = "Window Size:
+"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/VBoxContainer" unique_id=1136107821]
+layout_mode = 2
+theme_override_constants/margin_left = 60
+
+[node name="Resolutions" type="OptionButton" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/VBoxContainer/MarginContainer" unique_id=894700070]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+alignment = 1
+selected = 2
+item_count = 6
+popup/item_0/text = "3840×2160"
+popup/item_0/id = 0
+popup/item_1/text = "2560x1440"
+popup/item_1/id = 1
+popup/item_2/text = "1920x1080"
+popup/item_2/id = 2
+popup/item_3/text = "1600x900"
+popup/item_3/id = 3
+popup/item_4/text = "1280x720"
+popup/item_4/id = 4
+popup/item_5/text = "640x360"
+popup/item_5/id = 5
+
+[node name="Audio" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=1082407856]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 10
+metadata/_tab_index = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Audio" unique_id=593895221]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MasterVolume" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2" unique_id=1143413310]
+layout_mode = 2
+
+[node name="VolumeMaster" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MasterVolume" unique_id=1591831495]
+layout_mode = 2
+text = "Master"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MasterVolume" unique_id=202544573]
+layout_mode = 2
+
+[node name="MasterVolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MasterVolume/HBoxContainer" unique_id=4611193]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MuteMaster" type="CheckBox" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MasterVolume/HBoxContainer" unique_id=1211163307]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute"
+
+[node name="MusicVolume" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2" unique_id=244187699]
+layout_mode = 2
+
+[node name="VolumeMusic" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MusicVolume" unique_id=1483426312]
+layout_mode = 2
+text = "Music"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MusicVolume" unique_id=329530026]
+layout_mode = 2
+
+[node name="MusicVolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MusicVolume/HBoxContainer" unique_id=2014686234]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MuteMusic" type="CheckBox" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MusicVolume/HBoxContainer" unique_id=506217521]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute"
+
+[node name="SFXVolume" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2" unique_id=1292989695]
+layout_mode = 2
+
+[node name="VolumeSFX" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/SFXVolume" unique_id=515479288]
+layout_mode = 2
+text = "Sound Effects"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/SFXVolume" unique_id=1642688998]
+layout_mode = 2
+
+[node name="SFXVolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/SFXVolume/HBoxContainer" unique_id=858049050]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MuteSFX" type="CheckBox" parent="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/SFXVolume/HBoxContainer" unique_id=142436979]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute"
+
+[node name="Controls" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=998667513]
+visible = false
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Controls" unique_id=516785317]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer/Controls/VBoxContainer" unique_id=2034525786]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Controls/VBoxContainer/ScrollContainer" unique_id=794777135]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InputButton" parent="MarginContainer/VBoxContainer/TabContainer/Controls/VBoxContainer/ScrollContainer/ActionList" unique_id=243547974 instance=ExtResource("3_l1wg4")]
+layout_mode = 2
+
+[node name="KeybindReset" type="Button" parent="MarginContainer/VBoxContainer/TabContainer/Controls/VBoxContainer" unique_id=1789461812]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_l1wg4")
+text = "Reset to Default"
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer" unique_id=304997041]
+layout_mode = 2
+text = "Back"
+
+[connection signal="toggled" from="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/HBoxContainer/Windowed" to="." method="_on_windowed_toggled"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/HBoxContainer/Fullscreen" to="." method="_on_fullscreen_toggled"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/HBoxContainer/Borderless" to="." method="_on_borderless_toggled"]
+[connection signal="item_selected" from="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/VBoxContainer/MarginContainer/Resolutions" to="." method="_on_resolutions_item_selected"]
+[connection signal="drag_ended" from="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MasterVolume/HBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_drag_ended"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MasterVolume/HBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MasterVolume/HBoxContainer/MuteMaster" to="." method="_on_mute_master_toggled"]
+[connection signal="drag_ended" from="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MusicVolume/HBoxContainer/MusicVolumeSlider" to="." method="_on_music_volume_slider_drag_ended"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MusicVolume/HBoxContainer/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/MusicVolume/HBoxContainer/MuteMusic" to="." method="_on_mute_music_toggled"]
+[connection signal="drag_ended" from="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/SFXVolume/HBoxContainer/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_drag_ended"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/SFXVolume/HBoxContainer/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/TabContainer/Audio/VBoxContainer2/SFXVolume/HBoxContainer/MuteSFX" to="." method="_on_mute_sfx_toggled"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/TabContainer/Controls/VBoxContainer/KeybindReset" to="." method="_on_keybind_reset_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
