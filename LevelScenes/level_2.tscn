@@ -1,122 +1,110 @@
-[gd_scene format=3 uid="uid://b0ktmsgo73kkf"]
+[gd_scene format=3 uid="uid://cfnpg6527w1sc"]
 
-[ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Interactables/player.tscn" id="1_c021q"]
-[ext_resource type="PackedScene" uid="uid://bu5q7vcgn1c8j" path="res://Interactables/objective_box.tscn" id="2_kbe63"]
-[ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Mesh Libraries/Actual Libraries/hospital_room_tileset13.meshlib" id="4_tvsdh"]
-[ext_resource type="PackedScene" uid="uid://dcyjc008p0qyo" path="res://LevelEnvironment/incinerator.tscn" id="5_mow7m"]
-[ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="6_q788y"]
-[ext_resource type="Material" uid="uid://cgqc01xuvayl4" path="res://Assets/Materials/vantablack.tres" id="7_e1oml"]
+[ext_resource type="PackedScene" uid="uid://mml1t6g4aiya" path="res://Interactables/player.tscn" id="1_b825p"]
+[ext_resource type="PackedScene" uid="uid://bu5q7vcgn1c8j" path="res://Interactables/objective_box.tscn" id="2_ijkih"]
+[ext_resource type="MeshLibrary" uid="uid://dg2uw0l4n4g64" path="res://Assets/Mesh Libraries/Actual Libraries/hospital_room_tileset13.meshlib" id="3_s2jyu"]
+[ext_resource type="PackedScene" uid="uid://dcyjc008p0qyo" path="res://LevelEnvironment/incinerator.tscn" id="4_ebks3"]
+[ext_resource type="PackedScene" uid="uid://cfmln5l0sfydc" path="res://LevelEnvironment/default_level_environment.tscn" id="5_71i8p"]
+[ext_resource type="PackedScene" uid="uid://w45fgw3f1n0q" path="res://Interactables/switch.tscn" id="6_08w4i"]
+[ext_resource type="Material" uid="uid://cgqc01xuvayl4" path="res://Assets/Materials/vantablack.tres" id="7_y7kam"]
+[ext_resource type="PackedScene" uid="uid://noik56abtngi" path="res://Assets/Models/ElegiacSkybox.glb" id="8_3ivnp"]
+[ext_resource type="PackedScene" uid="uid://qu3xka8xexn3" path="res://Assets/Models/filing_cabinet_v3.2.glb" id="9_gdm0j"]
+[ext_resource type="PackedScene" uid="uid://i8g2rbgm5x6y" path="res://LevelEnvironment/terminal.tscn" id="10_4ov67"]
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_jhp7h"]
-plane = Plane(0, 0, -1, 0)
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_igxq5"]
+plane = Plane(0, 0, 1, 0)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_jhp7h"]
-flip_faces = true
-size = Vector2(4, 4)
+[sub_resource type="PlaneMesh" id="PlaneMesh_wohij"]
+size = Vector2(2, 4)
 orientation = 2
-
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_e1oml"]
-plane = Plane(-1, 0, 0, 0)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_hnx62"]
-flip_faces = true
-size = Vector2(2, 4)
-orientation = 0
-
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_kou2o"]
-plane = Plane(1, 0, 0, 0)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_e1oml"]
-size = Vector2(2, 4)
-orientation = 0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_kou2o"]
-size = Vector2(4, 4)
-orientation = 0
 
 [node name="Level2" type="Node3D" unique_id=320184923]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=227733262]
-transform = Transform3D(0.033053212, -0.53093827, 0.84676564, 0.41323802, 0.77867883, 0.47211605, -0.910023, 0.33431083, 0.2451417, 0, 5, 0)
+transform = Transform3D(0.5522596, -0.6066928, -0.5717808, 0.4403491, 0.7946587, -0.4178641, 0.70788574, -0.021013886, 0.70601445, 0, 5, 0)
 light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
 light_energy = 0.2
 shadow_enabled = true
 shadow_reverse_cull_face = true
 
-[node name="Player" parent="." unique_id=11459470 node_paths=PackedStringArray("debug_camera") instance=ExtResource("1_c021q")]
-transform = Transform3D(0.99999994, 0, 1.7484554e-07, 0, 1, 0, -1.7484554e-07, 0, 0.99999994, -1.4142135, 1, 1.4142135)
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1058442414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+visible = false
+omni_range = 20.0
+
+[node name="Player" parent="." unique_id=11459470 node_paths=PackedStringArray("debug_camera") instance=ExtResource("1_b825p")]
+transform = Transform3D(0.9388232, 0, -0.34439903, 0, 1, 0, 0.34439903, 0, 0.9388232, -4.4142137, 1, 4.4142137)
 debug_camera = NodePath("../DebugCamera")
 
 [node name="MainCamera" parent="Player/Head" parent_id_path=PackedInt32Array(11459470, 196516323) index="0" unique_id=331004592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
 
-[node name="DebugCamera" type="Camera3D" parent="." unique_id=526056110]
-transform = Transform3D(0.7071068, -3.0267984e-09, 0.70710677, 0, 1, 0, -0.7071068, 0, 0.7071068, 10, 4, 10)
+[node name="Mesh" parent="Player" index="2" unique_id=1072326121]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 
-[node name="ObjectiveBox" parent="." unique_id=1123816014 instance=ExtResource("2_kbe63")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8144425, 0.7240751, -13.39575)
+[node name="DebugCamera" type="Camera3D" parent="." unique_id=526056110]
+transform = Transform3D(-0.39766085, -4.9633964e-11, 0.9175327, 0, 1, 2.1402702e-09, -0.91753256, 3.6659693e-09, -0.3976607, 10, 4, 10)
+
+[node name="ObjectiveBox" parent="." unique_id=1123816014 instance=ExtResource("2_ijkih")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.456026, 1, 2.325527)
 
 [node name="GridMap" type="GridMap" parent="." unique_id=501597073]
-mesh_library = ExtResource("4_tvsdh")
+mesh_library = ExtResource("3_s2jyu")
 cell_center_y = false
 cell_scale = 2.0
 data = {
-"cells": PackedInt32Array(65535, 0, 1048578, 0, 0, 1048578, 0, 65535, 1048578, 65535, 65535, 1048578, 65535, 65534, 1048578, 0, 65534, 1048578, 65534, 1, 655361, 1, 1, 1441793, 65535, 1, 655368, 0, 1, 655368, 65534, 65534, 1048581, 1, 65534, 1441797, 65534, 65533, 1048579, 65534, 65530, 1048584, 65534, 65529, 1048584, 1, 65533, 1441800, 1, 65529, 1441797, 65535, 65533, 1441794, 65535, 65532, 1441794, 65535, 65531, 1441794, 65535, 65530, 1441794, 0, 65530, 1441794, 0, 65531, 1441794, 0, 65532, 1441794, 0, 65533, 1441794, 65535, 65529, 1441794, 65535, 65528, 1441794, 65535, 65527, 8, 0, 65527, 8, 0, 65528, 1441794, 0, 65529, 1441794, 1, 65535, 1441796, 1, 0, 1441795, 1, 65531, 1441792, 1, 65532, 1441792, 1, 65528, 1441792, 65534, 65535, 1048584, 65534, 0, 1048576, 65534, 65532, 1048576, 65534, 65531, 1048576, 65534, 65528, 1048576, 65534, 65527, 1048577, 1, 65530, 1441795, 1, 65527, 1, 65533, 65532, 1441803, 2, 65532, 1048587, 2, 1, 1048587, 65533, 1, 1441803, 65533, 65527, 1441803, 2, 65527, 1048587, 65535, 65526, 655370, 0, 65526, 655370, 65535, 65525, 655368, 0, 65525, 655368, 65534, 65525, 655361, 1, 65525, 1441793, 65534, 65522, 1048577, 1, 65522, 1, 65534, 65524, 1048576, 65534, 65523, 1048576, 65535, 65522, 0, 0, 65522, 0, 1, 65523, 1441792, 1, 65524, 1441792, 65535, 65524, 1441794, 65535, 65523, 1441794, 0, 65523, 1441794, 0, 65524, 1441794, 65535, 2, 10, 0, 2, 10, 65533, 65535, 10, 65533, 65530, 10, 65533, 65529, 10, 2, 65533, 1441802, 1, 65526, 1048587, 65534, 65526, 1441803)
+"cells": PackedInt32Array(65533, 2, 7, 65534, 2, 1441799, 65535, 2, 1441799, 65535, 1, 1441799, 65534, 1, 1441799, 65533, 1, 1441799, 65533, 0, 1441799, 65534, 0, 1441799, 65535, 0, 1441799, 0, 2, 1441799, 0, 1, 1441799, 0, 0, 1441799, 1, 0, 1441799, 1, 1, 1441799, 1, 2, 1441799, 1, 65535, 1441799, 0, 65535, 1441799, 65535, 65535, 1441799, 65534, 65535, 1441799, 65533, 65535, 1441799, 65533, 65534, 1441799, 65534, 65534, 1441799, 65535, 65534, 1441799, 1, 65534, 1441799, 0, 65534, 1441799, 2, 1, 1441824, 2, 65535, 1441826, 2, 0, 1441825, 65532, 0, 1048609, 65532, 65535, 1048608, 65532, 1, 1048610, 65532, 2, 1048606, 65532, 65534, 1048606, 2, 65534, 1441822, 2, 2, 1441822, 65535, 65533, 30, 0, 65533, 30, 65534, 65533, 35, 65533, 65533, 35, 65532, 65533, 1048607, 1, 65533, 30, 2, 3, 1441823, 65532, 3, 655391, 2, 65533, 31, 1, 3, 655394, 0, 3, 655392, 65534, 3, 655394, 65535, 3, 655390, 65533, 3, 655392, 458748, 65533, 131103, 393218, 65533, 1179679, 393218, 3, 524319, 458748, 3, 1310751, 393218, 65535, 1179680, 393217, 3, 524320, 458750, 3, 524320, 458748, 1, 1310752, 458749, 65533, 131104, 393218, 0, 1179681, 458748, 0, 1310753, 458748, 65535, 1310754, 458750, 65533, 131106, 393217, 65533, 131106, 393218, 1, 1179682, 393216, 3, 524322, 458749, 3, 524322, 458751, 3, 524318, 458748, 2, 1310750, 458748, 65534, 1310750, 458751, 65533, 131102, 393216, 65533, 131104, 393218, 65534, 1179678, 393218, 2, 1179678, 393217, 65534, 1179676, 393217, 65535, 1179676, 393217, 0, 1179676, 393217, 1, 1179676, 393217, 2, 1179676, 393216, 2, 1179676, 393216, 1, 1179676, 393216, 0, 1179676, 393216, 65535, 1179676, 393216, 65534, 1179676, 458751, 65534, 1179676, 458751, 65535, 1179676, 458751, 0, 1179676, 458751, 1, 1179676, 458751, 2, 1179676, 458750, 2, 1179676, 458750, 1, 1179676, 458750, 0, 1179676, 458750, 65534, 1179676, 458750, 65535, 1179676, 458749, 65534, 1179676, 458749, 65535, 1179676, 458749, 0, 1179676, 458749, 1, 1179676, 458749, 2, 1179676)
 }
+metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="DramaticSpotlight" type="SpotLight3D" parent="." unique_id=44907830]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5, -24)
-light_color = Color(0.6117647, 0.41960785, 0.41960785, 1)
-light_energy = 2.347
-spot_range = 6.401
-spot_angle = 31.1
+[node name="Incinerator" parent="." unique_id=1876894657 instance=ExtResource("4_ebks3")]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 3.0140483, 11.993592, -2.9399743)
+NextLevel = "uid://dl5hes6rxk42q"
 
-[node name="Incinerator" parent="." unique_id=1876894657 instance=ExtResource("5_mow7m")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.05, -24)
-NextLevel = "uid://cfnpg6527w1sc"
+[node name="DefaultLevelEnvironment" parent="." unique_id=1544897547 instance=ExtResource("5_71i8p")]
 
-[node name="DefaultLevelEnvironment" parent="." unique_id=1544897547 instance=ExtResource("6_q788y")]
+[node name="GravSwitchA" parent="." unique_id=794362914 instance=ExtResource("6_08w4i")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5, 2, -6)
 
-[node name="Boundary1" type="StaticBody3D" parent="." unique_id=356166354]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4.069229)
+[node name="Boundary" type="StaticBody3D" parent="." unique_id=1739912222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -5.9202743)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary1" unique_id=1390051069]
-shape = SubResource("WorldBoundaryShape3D_jhp7h")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary" unique_id=1299262901]
+shape = SubResource("WorldBoundaryShape3D_igxq5")
 
-[node name="ObscuringScreen" type="MeshInstance3D" parent="Boundary1" unique_id=540240837]
-mesh = SubResource("PlaneMesh_jhp7h")
-surface_material_override/0 = ExtResource("7_e1oml")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary" unique_id=3715711]
+transform = Transform3D(2.028261, 0, 0, 0, 1, 0, 0, 0, 1, -0.9844363, 0, -0.10799837)
+mesh = SubResource("PlaneMesh_wohij")
+surface_material_override/0 = ExtResource("7_y7kam")
 
-[node name="Boundary2" type="StaticBody3D" parent="." unique_id=1718321138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.049472, 2, -8)
+[node name="ElegiacSkybox" parent="." unique_id=1329455966 instance=ExtResource("8_3ivnp")]
+transform = Transform3D(-0.082212746, 1.463666, 1.3837212, -0.17152083, 23.338148, -0.101234406, -1.0855058, -3.7985146, -0.08880251, 633.18243, 414.0891, 363.5796)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary2" unique_id=1231266683]
-shape = SubResource("WorldBoundaryShape3D_e1oml")
+[node name="ElegiacSkybox3" parent="." unique_id=412627179 instance=ExtResource("8_3ivnp")]
+transform = Transform3D(1.7919484, 22.890924, -1.2879748, 2.3468726, 58.748146, 0.6982679, 3.2210946, -55.53818, 0.20776734, 210.51976, 374.06177, -733.34143)
 
-[node name="ObscuringScreen2" type="MeshInstance3D" parent="Boundary2" unique_id=1816518093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
-mesh = SubResource("PlaneMesh_hnx62")
-surface_material_override/0 = ExtResource("7_e1oml")
+[node name="ElegiacSkybox4" parent="." unique_id=969473795 instance=ExtResource("8_3ivnp")]
+transform = Transform3D(1.2765121, -13.338221, 0.25903773, -0.101957045, 27.519762, 1.3643115, -0.3338307, -59.408012, 0.5738353, 954.20544, 129.68959, -443.79443)
 
-[node name="LightBlockingScreen" type="MeshInstance3D" parent="Boundary2" unique_id=1437528201]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.972611, 0, -11)
-mesh = SubResource("PlaneMesh_hnx62")
-surface_material_override/0 = ExtResource("7_e1oml")
+[node name="ElegiacSkybox5" parent="." unique_id=1583905616 instance=ExtResource("8_3ivnp")]
+transform = Transform3D(0.84919745, 0.3746309, -0.33569157, 0.007380896, 33.3754, 0.042791303, 0.35130277, -1.6068089, 0.8105614, -454.24774, 178.75653, -540.78076)
 
-[node name="Boundary3" type="StaticBody3D" parent="." unique_id=356492296]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0751824, 2, -8)
+[node name="ElegiacSkybox6" parent="." unique_id=306389485 instance=ExtResource("8_3ivnp")]
+transform = Transform3D(-0.04345604, 6.6015763, 0.673603, 0.02140542, 8.179786, -0.6995808, -0.06227056, -1.7951763, -0.7105594, -120.20416, 119.83183, -14.452779)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary3" unique_id=396722390]
-shape = SubResource("WorldBoundaryShape3D_kou2o")
+[node name="ElegiacSkybox2" parent="." unique_id=34631187 instance=ExtResource("8_3ivnp")]
+transform = Transform3D(0.63671136, -8.559199, 1.7295017, 0.07887034, 27.15137, 0.6543764, -1.134323, -2.9165423, 1.0162932, 44.06875, 145.19415, 772.04236)
 
-[node name="ObscuringScreen3" type="MeshInstance3D" parent="Boundary3" unique_id=1498426874]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
-mesh = SubResource("PlaneMesh_e1oml")
-surface_material_override/0 = ExtResource("7_e1oml")
+[node name="filing_cabinet_v3_2" parent="." unique_id=987147671 instance=ExtResource("9_gdm0j")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.979463, -0.057606936, 7.478266)
 
-[node name="ObscuringScreen4" type="MeshInstance3D" parent="Boundary3" unique_id=752323676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
-mesh = SubResource("PlaneMesh_kou2o")
-surface_material_override/0 = ExtResource("7_e1oml")
+[node name="filing_cabinet_v3_3" parent="." unique_id=160534540 instance=ExtResource("9_gdm0j")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9898102, -0.057606936, 7.478266)
+
+[node name="filing_cabinet_v3_4" parent="." unique_id=106046652 instance=ExtResource("9_gdm0j")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.019205928, -0.057606936, 7.478266)
+
+[node name="Terminal__Final_scale" parent="." unique_id=587967119 instance=ExtResource("10_4ov67")]
+transform = Transform3D(0.7811125, 0, -0.62439036, 0, 1, 0, 0.62439036, 0, 0.7811125, 4.6141667, 0.14893362, -4.52547)
 
 [editable path="Player"]
